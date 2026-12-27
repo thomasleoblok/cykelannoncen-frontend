@@ -1,0 +1,205 @@
+<div class="profile-page">
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Indlæser profil...</p>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="error && !loading" class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Profile content -->
+  <div *ngIf="!loading && !error && userProfile" class="profile-container">
+    
+    <!-- User info card -->
+    <mat-card class="profile-card">
+      <mat-card-header>
+        <div mat-card-avatar class="profile-avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <mat-card-title>{{ userProfile.firstName }} {{ userProfile.lastName }}</mat-card-title>
+        <mat-card-subtitle *ngIf="isOwnProfile">Din profil</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <!-- View Mode -->
+        <div class="profile-details" *ngIf="!isEditing">
+          <div class="detail-item" *ngIf="isContactInfoVisible && userProfile.email">
+            <mat-icon>email</mat-icon>
+            <span>{{ userProfile.email }}</span>
+          </div>
+          
+          <div class="detail-item" *ngIf="isContactInfoVisible && userProfile.phoneNumber">
+            <mat-icon>phone</mat-icon>
+            <span>{{ userProfile.phoneNumber }}</span>
+          </div>
+
+          <div class="detail-item" *ngIf="!isContactInfoVisible">
+            <mat-icon>visibility_off</mat-icon>
+            <span>Kontaktoplysninger er skjult</span>
+          </div>
+          
+          <div class="detail-item" *ngIf="userProfile.city">
+            <mat-icon>location_on</mat-icon>
+            <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + userProfile.city + ',+Danmark'" target="_blank" rel="noopener noreferrer">{{ userProfile.city }}</a>
+          </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <form [formGroup]="editForm" *ngIf="isEditing" class="edit-profile-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Fornavn</mat-label>
+              <input matInput formControlName="firstName" placeholder="Fornavn">
+              <mat-error *ngIf="editForm.get('firstName')?.hasError('required')">Fornavn er påkrævet</mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Efternavn</mat-label>
+              <input matInput formControlName="lastName" placeholder="Efternavn">
+              <mat-error *ngIf="editForm.get('lastName')?.hasError('required')">Efternavn er påkrævet</mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="Email">
+            <mat-error *ngIf="editForm.get('email')?.hasError('required')">Email er påkrævet</mat-error>
+            <mat-error *ngIf="editForm.get('email')?.hasError('email')">Ugyldig email</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Telefonnummer</mat-label>
+            <input matInput formControlName="phoneNumber" type="tel" placeholder="Telefonnummer">
+            <mat-error *ngIf="editForm.get('phoneNumber')?.hasError('required')">Telefonnummer er påkrævet</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>By</mat-label>
+            <input matInput formControlName="city" placeholder="By">
+            <mat-error *ngIf="editForm.get('city')?.hasError('required')">By er påkrævet</mat-error>
+            <mat-error *ngIf="editForm.get('city')?.hasError('pattern')">By må kun indeholde bogstaver, mellemrum og bindestreg</mat-error>
+          </mat-form-field>
+        </form>
+
+        <button
+          mat-stroked-button
+          color="primary"
+          type="button"
+          [disabled]="isLoadingContactInfo"
+          *ngIf="!isContactInfoVisible && !isEditing"
+          (click)="revealContactInfo()">
+          <mat-icon>visibility</mat-icon>
+          {{ isLoadingContactInfo ? 'Henter kontaktoplysninger...' : 'Vis kontaktoplysninger' }}
+        </button>
+      </mat-card-content>
+
+      <mat-card-actions *ngIf="!isOwnProfile">
+        <button mat-raised-button color="primary" (click)="goToMessages()">
+          <mat-icon>chat</mat-icon>
+          Kontakt sælger
+        </button>
+      </mat-card-actions>
+
+      <mat-card-actions *ngIf="isOwnProfile" class="own-profile-actions">
+        <!-- View Mode Actions -->
+        <ng-container *ngIf="!isEditing">
+          <button mat-button color="primary" (click)="startEdit()">
+            <mat-icon>edit</mat-icon>
+            Rediger profil
+          </button>
+          <button mat-button color="warn" class="delete-profile-btn" (click)="deleteProfile()">
+            <mat-icon>delete_forever</mat-icon>
+            Slet profil
+          </button>
+        </ng-container>
+
+        <!-- Edit Mode Actions -->
+        <ng-container *ngIf="isEditing">
+          <button mat-button (click)="cancelEdit()">Annuller</button>
+          <button mat-raised-button color="primary" (click)="saveProfile()" [disabled]="editForm.invalid || isSaving">
+            <mat-icon *ngIf="!isSaving">save</mat-icon>
+            <mat-spinner diameter="20" *ngIf="isSaving"></mat-spinner>
+            Gem ændringer
+          </button>
+        </ng-container>
+      </mat-card-actions>
+    </mat-card>
+
+    <!-- Active ads section -->
+    <div class="ads-section">
+      <h2 class="section-title cb-section-title">
+        <mat-icon>list</mat-icon>
+        <span *ngIf="isOwnProfile">Dine aktive annoncer</span>
+        <span *ngIf="!isOwnProfile">Aktive annoncer</span>
+        <span class="ad-count">({{ activeAds.length }})</span>
+      </h2>
+
+      <div *ngIf="activeAds.length === 0" class="no-ads">
+        <mat-icon>inbox</mat-icon>
+        <p *ngIf="isOwnProfile">Du har ingen aktive annoncer</p>
+        <p *ngIf="!isOwnProfile">Brugeren har ingen aktive annoncer</p>
+      </div>
+
+      <div class="ads-grid" *ngIf="activeAds.length > 0">
+        <mat-card *ngFor="let ad of activeAds" class="ad-card" (click)="viewAd(ad.slug || ad.adId)">
+          <div *ngIf="ad.bike.imageUrl; else noImage" class="image-wrapper">
+            <img 
+              mat-card-image 
+              [src]="ad.bike.imageUrl" 
+              [alt]="ad.bike.brand + ' ' + ad.bike.model"
+              class="ad-image"
+            />
+          </div>
+          <ng-template #noImage>
+            <div class="no-image-placeholder">
+              <mat-icon>pedal_bike</mat-icon>
+            </div>
+          </ng-template>
+          <mat-card-content>
+            <h3 class="ad-title">{{ ad.bike.brand }} {{ ad.bike.model }}</h3>
+            <p class="ad-price">{{ ad.price | number:'1.0-0' }} kr.</p>
+            <p class="ad-expiry" *ngIf="isOwnProfile">
+              <mat-icon>schedule</mat-icon>
+              {{ getExpiryText(ad) }}
+            </p>
+            <div class="ad-details">
+              <span *ngIf="ad.bike.year" class="detail-chip">
+                <mat-icon>calendar_today</mat-icon>
+                {{ ad.bike.year }}
+              </span>
+              <span *ngIf="ad.bike.condition" class="detail-chip">
+                <mat-icon>star</mat-icon>
+                {{ ad.bike.condition }}
+              </span>
+            </div>
+
+            <div class="ad-actions" *ngIf="canManageAd(ad)">
+              <button mat-stroked-button color="primary" (click)="$event.stopPropagation(); boostAd(ad)">
+                Boost (19 kr)
+              </button>
+              <button mat-stroked-button color="accent" (click)="$event.stopPropagation(); renewAd(ad)">
+                Forny
+              </button>
+              <button mat-raised-button color="primary" [disabled]="ad.adType === 'Premium'" (click)="$event.stopPropagation(); upgradeAd(ad)">
+                Opgrader
+              </button>
+            </div>
+
+            <div class="ad-actions" *ngIf="isOwnProfile" (click)="$event.stopPropagation()">
+              <button mat-stroked-button color="accent" [disabled]="ad.status === AdStatus.Sold" (click)="setAdAsSold(ad)">
+                Sæt som solgt
+              </button>
+              <button mat-stroked-button color="warn" *ngIf="canDeleteAd()" (click)="deleteAd(ad)">
+                Slet annonce
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+
+<mat-progress-bar 
+  *ngIf="loadingService.isLoading$ | async" 
+  mode="indeterminate" 
+  color="accent" 
+  style="position: sticky; top: 0; z-index: 1001; height: 4px;">
+</mat-progress-bar>
+
+<div class="account-warning-banner" *ngIf="accountWarningMessage">
+  <mat-icon>warning</mat-icon>
+  <span>{{ accountWarningMessage }}</span>
+  <button *ngIf="showResendVerification" 
+          mat-button 
+          class="resend-btn" 
+          [disabled]="isResending" 
+          (click)="resendVerification()">
+    {{ isResending ? 'Sender...' : 'Gensend mail' }}
+  </button>
+</div>
+
+<div class="app-shell" [class.has-warning]="accountWarningMessage">
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer></app-footer>
+</div>
+
+<div class="consent-banner" *ngIf="showConsentBanner" role="dialog" aria-live="polite" aria-label="Cookie samtykke">
+  <div class="consent-content">
+    <p>
+      Vi anvender nødvendige cookies og localStorage for at få siden til at fungere sikkert (fx login og sessionshåndtering).
+      Ved at fortsætte accepterer du denne nødvendige lagring.
+      <a [routerLink]="['/info']" fragment="cookies">Læs mere</a>
+    </p>
+    <button mat-raised-button color="primary" type="button" (click)="acceptNecessaryCookies()">
+      Forstået
+    </button>
+  </div>
+</div>

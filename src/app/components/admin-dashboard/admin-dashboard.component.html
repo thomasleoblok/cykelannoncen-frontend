@@ -1,0 +1,93 @@
+<div class="admin-page">
+  <div class="admin-header">
+    <h1>Admin panel</h1>
+    <button mat-raised-button color="primary" (click)="loadOverview()" [disabled]="loading">
+      Opdater
+    </button>
+  </div>
+
+  <mat-card *ngIf="loading" class="loading-card">
+    <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
+    <span>Indlæser admin data...</span>
+  </mat-card>
+
+  <ng-container *ngIf="!loading && configHealth && stats">
+    <mat-card class="admin-card">
+      <mat-card-title>Konfigurationsstatus</mat-card-title>
+      <mat-card-content>
+        <p><strong>Environment:</strong> {{ configHealth.environment }}</p>
+        <p><strong>Database:</strong> {{ configHealth.databaseReachable ? 'Reachable' : 'Ikke reachable' }}</p>
+        <p>
+          <strong>Samlet status:</strong>
+          <span [class.ok]="configHealth.isValid" [class.bad]="!configHealth.isValid">
+            {{ configHealth.isValid ? 'OK' : 'Fejl fundet' }}
+          </span>
+        </p>
+
+        <div class="errors" *ngIf="configHealth.errors.length > 0">
+          <strong>Fejl:</strong>
+          <ul>
+            <li *ngFor="let err of configHealth.errors">{{ err }}</li>
+          </ul>
+        </div>
+
+        <div class="checks">
+          <h3>Tjek</h3>
+          <ul>
+            <li *ngFor="let check of configChecks">
+              <span [class.ok]="check.isValid" [class.bad]="!check.isValid">
+                {{ check.isValid ? 'OK' : 'FEJL' }}
+              </span>
+              <span class="check-key">{{ check.key }}</span>
+              <span class="check-message">- {{ check.message }}</span>
+            </li>
+          </ul>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="stats-grid">
+      <mat-card class="admin-card">
+        <mat-card-title>Brugere</mat-card-title>
+        <mat-card-content>
+          <p>Total: {{ stats.users.total }}</p>
+          <p>Aktive: {{ stats.users.active }}</p>
+          <p>Slettede: {{ stats.users.deleted }}</p>
+          <p>Verificerede: {{ stats.users.verified }}</p>
+          <p>Seneste 24t: {{ stats.users.newLast24Hours }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-card">
+        <mat-card-title>Annoncer</mat-card-title>
+        <mat-card-content>
+          <p>Total: {{ stats.ads.total }}</p>
+          <p>Aktive: {{ stats.ads.active }}</p>
+          <p>Inaktive: {{ stats.ads.inactive }}</p>
+          <p>Solgte: {{ stats.ads.sold }}</p>
+          <p>Seneste 24t: {{ stats.ads.createdLast24Hours }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-card">
+        <mat-card-title>Chat</mat-card-title>
+        <mat-card-content>
+          <p>Total beskeder: {{ stats.chat.totalMessages }}</p>
+          <p>Ulæste: {{ stats.chat.unreadMessages }}</p>
+          <p>Seneste 24t: {{ stats.chat.sentLast24Hours }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="admin-card">
+        <mat-card-title>Betalinger</mat-card-title>
+        <mat-card-content>
+          <p>Total: {{ stats.payments.total }}</p>
+          <p>Completed: {{ stats.payments.completed }}</p>
+          <p>Blocked: {{ stats.payments.blocked }}</p>
+          <p>Rejected: {{ stats.payments.rejected }}</p>
+          <p>Seneste 24t: {{ stats.payments.last24Hours }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

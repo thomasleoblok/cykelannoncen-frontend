@@ -1,0 +1,14 @@
+<div class="payment-result-page cb-page-container">
+  <mat-card class="payment-result-card">
+    <mat-card-header>
+      <mat-card-title class="cb-text-gradient">Betaling annulleret</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Betalingen blev ikke gennemført. Du kan prøve igen fra checkout eller dine annoncer.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-stroked-button (click)="goToCheckout()">Til checkout</button>
+      <button mat-raised-button color="primary" (click)="goToMyAds()">Mine annoncer</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

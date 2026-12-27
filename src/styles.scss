@@ -1,0 +1,477 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { 
+  height: 100%; 
+  background: #f5f5f5;
+}
+
+:root {
+  --brand-text-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --brand-color-primary: #667eea;
+  --brand-color-secondary: #764ba2;
+  --brand-color-surface: #ffffff;
+  --brand-color-page-bg: #f5f5f5;
+  --brand-color-muted: #111111;
+  --brand-color-muted-soft: #111111;
+  --brand-radius-md: 12px;
+  --brand-radius-lg: 16px;
+  --brand-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --brand-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+  overflow-x: hidden;
+  color: #111;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cb-text-gradient,
+.gradient-text {
+  background: var(--brand-text-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: unset;
+  display: inline-block;
+}
+
+.cb-text-on-color,
+.on-color-text {
+  color: #fff !important;
+}
+
+.cb-text-muted {
+  color: var(--brand-color-muted);
+}
+
+.cb-text-muted-soft {
+  color: var(--brand-color-muted-soft);
+}
+
+.cb-page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.cb-surface {
+  background: var(--brand-color-surface);
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow-sm);
+}
+
+.cb-surface-elevated {
+  background: var(--brand-color-surface);
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow-md);
+}
+
+.cb-section-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111;
+}
+
+.cb-section-title,
+.cb-section-title > span {
+  background: none;
+  -webkit-text-fill-color: #111;
+  color: #111;
+}
+
+.cb-section-title mat-icon {
+  color: #111;
+}
+
+.cb-on-color {
+  color: #fff;
+}
+
+.cb-on-color h1,
+.cb-on-color h2,
+.cb-on-color h3,
+.cb-on-color p,
+.cb-on-color span,
+.cb-on-color a,
+.cb-on-color mat-icon,
+.cb-on-color .mat-mdc-button,
+.cb-on-color .mat-icon {
+  color: #fff;
+}
+
+.cb-pill {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Global policy: black text on light/white surfaces, except ad cards */
+.cb-page-container,
+.search-page,
+.ad-detail-page,
+.my-ads-page,
+.profile-page,
+.favorites-page,
+.chat-list-container,
+.chat-window-container,
+.ad-create-container {
+  color: #111;
+}
+
+.cb-page-container :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.search-page :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.ad-detail-page :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.my-ads-page :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.profile-page :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.favorites-page :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.chat-list-container :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.chat-window-container :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.ad-create-container :is(h1, h2, h3, h4, p, span, small, label, mat-label) {
+  color: #111;
+}
+
+/* Keep current ad card styling unchanged */
+.mini-card :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.ad-card :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.ad-option-card :is(h1, h2, h3, h4, p, span, small, label, mat-label),
+.ad-item :is(h1, h2, h3, h4, p, span, small, label, mat-label) {
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  .cb-page-container {
+    padding: 16px;
+  }
+}
+
+/* Snackbar Styling */
+.snackbar-success {
+  .mdc-snackbar__surface {
+    background-color: #4caf50 !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+.snackbar-error {
+  .mdc-snackbar__surface {
+    background-color: #f44336 !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+.snackbar-warning {
+  .mdc-snackbar__surface {
+    background-color: #ff9800 !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+.snackbar-info {
+  .mdc-snackbar__surface {
+    background-color: #2196f3 !important;
+    color: white !important;
+  }
+  
+  .mat-mdc-snack-bar-label {
+    color: white !important;
+  }
+  
+  .mat-mdc-button {
+    color: white !important;
+  }
+}
+
+/* FORCE alle mat-badge-content til RØD - Global override */
+.mat-badge-content {
+  background-color: #ff0000 !important;
+  color: white !important;
+}
+
+/* Ekstra specifikke selectors for navbar badges */
+.navbar .mat-badge-content,
+app-navbar .mat-badge-content,
+mat-toolbar .mat-badge-content {
+  background-color: #ff0000 !important;
+  color: white !important;
+}
+
+/* ==========================================================================
+   MOBILE & HYBRID APP OPTIMIZATIONS
+   ========================================================================== */
+
+/* 1. Touch vs. Mouse: Ensure minimum touch target sizes for mobile */
+@media (max-width: 768px) {
+  button, 
+  .mat-mdc-button, 
+  .mat-mdc-raised-button, 
+  .mat-mdc-outlined-button, 
+  .mat-mdc-icon-button,
+  a,
+  .mat-list-item {
+    min-height: 48px !important; /* Apple/Google recommended minimum touch target */
+    min-width: 48px;
+  }
+
+  /* Make inputs easier to tap */
+  .mat-mdc-form-field-infix {
+    min-height: 48px !important;
+  }
+
+  /* Improve scrolling feel on mobile */
+  body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none; /* Prevent pull-to-refresh bounce if it feels weird in app */
+  }
+
+  /* Prevent text selection while tapping buttons */
+  button, a, .mat-mdc-card {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* 2. Disable hover effects on touch devices to prevent "sticky" hovers */
+@media (hover: none) and (pointer: coarse) {
+  button:hover, 
+  a:hover, 
+  .mat-mdc-card:hover,
+  .mini-card:hover {
+    /* Reset hover states to their default or active states */
+    transform: none !important;
+    box-shadow: var(--brand-shadow-sm) !important;
+    background-color: inherit;
+  }
+  
+  /* Optional: Add active state for touch feedback instead of hover */
+  button:active, 
+  a:active, 
+  .mat-mdc-card:active {
+    opacity: 0.8;
+    transform: scale(0.98) !important;
+    transition: transform 0.1s;
+  }
+}
+
+/* 3. General Responsive Fixes */
+@media (max-width: 768px) {
+  .cb-page-container {
+    padding: 12px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Ensure grids/flexboxes collapse to single columns on small screens */
+  .form-container,
+  .grid-container,
+  .ad-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .half-width,
+  .full-width {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Make images responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+}
+
+/* ==========================================================================
+     GLOBAL SPINNER: Cykel-animation i stedet for cirkel
+     ========================================================================== */
+  
+  @keyframes bike-ride-pulse {
+    0%   { transform: translateX(-15px) scale(0.9); opacity: 0.5; }
+    50%  { transform: translateX(0px) scale(1.1); opacity: 1; color: #2196f3; }
+    100% { transform: translateX(15px) scale(0.9); opacity: 0.5; }
+  }
+  
+  /* Gem selve cirkel-stregen væk */
+  .mat-mdc-progress-spinner svg {
+    display: none !important;
+  }
+  
+  /* Sæt en cykel-ikon ind i midten af containeren i stedet */
+  .mat-mdc-progress-spinner::after {
+    content: 'directions_bike';
+    font-family: 'Material Icons';
+    font-size: inherit;
+    /* Sikrer center-justering ift. oprindelig spinner-størrelse */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -0.5em; /* Halvdelen af højde */
+    margin-left: -0.5em; /* Halvdelen af bredde */
+    width: 1em;
+    height: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+    animation: bike-ride-pulse 1.2s ease-in-out infinite alternate !important;
+  }
+  
+  /* Juster container-visning hvis nødvendigt */
+  .mat-mdc-progress-spinner {
+    position: relative;
+    overflow: visible !important;
+    /* Slå tidligere pulse-effekt fra selve containeren */
+    animation: none !important;
+  }
+  
+  /* Sørg for arvet font-size baseret på width/height (Angular spinners bruger oftest px dimensions) */
+  mat-spinner[diameter="20"] { font-size: 20px; }
+  mat-spinner[diameter="30"] { font-size: 30px; }
+  mat-spinner[diameter="36"] { font-size: 36px; }
+  mat-spinner[diameter="40"] { font-size: 40px; }
+  mat-spinner[diameter="50"] { font-size: 50px; }
+  mat-spinner:not([diameter]) { font-size: 40px; } /* Default Angular Material fallback */
+/* Google Maps city link — shared across all components */
+.city-map-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+
+  &:hover {
+    color: #667eea;
+    border-bottom-style: solid;
+  }
+}
+
+
+
+/* === PROFESSIONAL FORM FIELD STYLING === */
+:root {
+  --mdc-outlined-text-field-container-shape: 12px;
+  --mdc-outlined-text-field-outline-color: rgba(9, 14, 43, 0.12);
+  --mdc-outlined-text-field-hover-outline-color: #667eea;
+  --mdc-outlined-text-field-focus-outline-color: #667eea;
+  --mdc-outlined-text-field-caret-color: #667eea;
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field--outlined {
+    background-color: #f7f9ff;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    
+    // Add subtle shadow when hovering
+    &:not(.mdc-text-field--disabled):hover {
+      background-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(102, 126, 234, 0.08);
+    }
+
+    // Add glowing shadow when focused
+    &.mdc-text-field--focused {
+      background-color: #ffffff;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.16);
+    }
+  }
+
+  // Soften the label
+  .mdc-floating-label {
+    color: #4a5568 !important;
+    font-weight: 500;
+  }
+
+  // Ensure text stands out cleanly
+  .mat-mdc-input-element, 
+  .mat-mdc-select-value {
+    color: #1a202c !important;
+    font-weight: 500;
+  }
+
+  // Prettier dropdown panel
+  .mat-mdc-select-arrow {
+    color: #667eea;
+  }
+}
+
+
+/* Empty States */
+.cb-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+  background: var(--brand-color-surface);
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow-sm);
+  margin: 24px 0;
+
+  mat-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #e0e0e0;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 28px;
+  }
+
+  p {
+    margin: 0 0 32px 0;
+    color: #666;
+    font-size: 16px;
+    max-width: 400px;
+  }
+
+  button {
+    height: 48px;
+    padding: 0 32px;
+    border-radius: var(--brand-radius-md);
+  }
+}
+

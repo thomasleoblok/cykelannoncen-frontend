@@ -1,0 +1,46 @@
+<div class="checkout-page cb-page-container">
+  <h1 class="cb-text-gradient">Checkout · {{ actionLabel }}</h1>
+
+  <div class="loading" *ngIf="loading">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+
+  <mat-card *ngIf="!loading">
+    <mat-card-header>
+      <mat-card-title>Valgte annoncer</mat-card-title>
+      <mat-card-subtitle>{{ selectedAds.length }} annonce(r)</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="checkout-row" *ngFor="let ad of selectedAds">
+        <span>{{ ad.bike.brand }} {{ ad.bike.model }}</span>
+        <span [class.gratis-label]="amountForAd(ad) === 0">{{ formatAmount(amountForAd(ad)) }}</span>
+      </div>
+
+      <div class="checkout-total">
+        <strong>Total</strong>
+        <strong [class.gratis-label]="isCampaign">{{ isCampaign ? 'GRATIS' : (totalAmount | number:'1.0-0') + ' kr' }}</strong>
+      </div>
+
+      <mat-form-field appearance="outline" class="payment-method" *ngIf="!isCampaign">
+        <mat-label>Betalingsmetode</mat-label>
+        <mat-select [(value)]="paymentMethod">
+          <mat-option value="card">Kort</mat-option>
+          <mat-option value="mobilepay">MobilePay</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div *ngIf="isCampaign" class="campaign-banner">
+        <mat-icon>celebration</mat-icon>
+        <span>Kampagne aktiv — alt er gratis lige nu!</span>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-stroked-button (click)="cancel()" [disabled]="processing">Tilbage</button>
+      <button mat-raised-button color="primary" (click)="completeCheckout()" [disabled]="!canSubmit">
+        {{ processing ? 'Behandler…' : (isCampaign ? 'Aktiver gratis' : 'Betal og udfør') }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

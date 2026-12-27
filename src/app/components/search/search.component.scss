@@ -1,0 +1,342 @@
+.search-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Search Filters
+.search-filters {
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-radius: 16px;
+
+  @media (max-width: 1024px) {
+    position: static;
+    height: fit-content;
+    overflow-y: visible;
+  }
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+
+    mat-icon {
+      color: #667eea;
+    }
+  }
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.form-actions {
+  margin-top: 24px;
+  
+  button {
+    width: 100%;
+    height: 48px;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+}
+
+// Results Section
+.results-section {
+  min-height: 600px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
+.results-info {
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.sort-field {
+  width: 250px;
+  margin-bottom: -1.25em;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+// Ads Grid
+.ads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  border-radius: 16px;
+
+  mat-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #666;
+  }
+
+  p {
+    color: #999;
+    margin-bottom: 24px;
+  }
+
+  button {
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+  }
+}
+
+// Pagination
+mat-paginator {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+// Form field styling
+::ng-deep .search-filters mat-form-field {
+  width: 100%;
+
+  .mat-mdc-text-field-wrapper {
+    background-color: white;
+  }
+}
+  
+  h3 {
+    margin-top: 30px;
+  }
+  .height-100 {
+    height: 100% !important;
+}
+
+.content {
+  padding: 16px;
+}
+
+.content > mat-card {
+  margin-bottom: 16px;
+}
+
+.section {
+  margin-bottom: 20px;
+  padding: 15px;
+  padding-left: 8vh;
+  padding-right: 8vh;
+  border-radius: 8px;
+}
+
+
+  .quick-sale-section {
+    background: #ffebee; // Light red background
+    border: 2px solid #f44336;
+    box-shadow: 0 4px 10px rgba(244, 67, 54, 0.2);
+  }
+  
+  .premium-section {
+    background: #e3f2fd; // Light blue background
+    border: 2px solid #2196f3;
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.2);
+  }
+  
+  .general-section {
+    background: #f1f8e9; // Light green background
+    border: 2px solid #4caf50;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+  }
+  
+  .card-style {
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  .section-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .form-row {
+    margin-bottom: 20px;
+  }
+  
+  .form-actions {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  mat-form-field {
+    width: 100%;
+  }
+  
+  .condition-field {
+    margin-bottom: 20px;
+    width: 100%;  // Adjust as needed
+  }
+  
+  /* Condition field styling */
+  .condition-style {
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 4px;
+    display: inline-block;
+    width: 15em;
+  }
+  
+  /* Different styles for each condition */
+  .condition-1 {
+    background-color: #f44336; /* Red */
+    color: white;
+  }
+  
+  .condition-2 {
+    background-color: #ff9800; /* Orange */
+    color: white;
+  }
+  
+  .condition-3 {
+    background-color: #ffeb3b; /* Yellow */
+    color: black;
+  }
+  
+  .condition-4 {
+    background-color: #4caf50; /* Green */
+    color: white;
+  }
+  
+  .condition-5 {
+    background-color: #2196f3; /* Blue */
+    color: white;
+  }
+  
+  /* Add hover effect if needed */
+  .condition-style:hover {
+    opacity: 0.6;
+    transition: 0.3s;
+  }
+
+  .sort-section {
+    padding: 2em 0 0 2em;
+    border-radius: 8px;
+    display: inline-block;
+    max-width: 200px;
+    vertical-align: top;
+    
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #1976d2;
+    }
+  
+    mat-form-field {
+      width: 100%;
+    }
+  }
+  
+  .ads-section {
+    width: 90%;  /* Adjust width based on the sort-section */
+    margin: 3vh auto;
+
+    mat-card-header {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+    }
+  
+    .content {
+      padding: 16px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  
+    mat-list-item {
+      flex: 1 1 30%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 3vh;
+    }
+  
+    .mat-paginator {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+  }
+  
+.premium-filters-label { margin-top: 24px; margin-bottom: 12px; font-weight: 600; color: #b8860b; display: flex; align-items: center; font-size: 1.05rem; border-bottom: 1px dashed #b8860b; padding-bottom: 4px; } .premium-filters-label .premium-icon { margin-right: 8px; color: #daa520; } .premium-grid { background: rgba(218, 165, 32, 0.05); border-radius: 12px; padding: 16px; border: 1px solid rgba(218, 165, 32, 0.3); } .premium-field {}

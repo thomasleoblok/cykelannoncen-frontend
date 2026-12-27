@@ -1,0 +1,62 @@
+<!-- src/app/components/chat-list/chat-list.component.html -->
+<div class="chat-list-container cb-page-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title class="cb-section-title">
+        <mat-icon>chat</mat-icon>
+        Beskeder
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Error message -->
+      <div *ngIf="errorMessage" class="error-message">
+        <mat-icon>error</mat-icon>
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <!-- Loading state -->
+      <div *ngIf="loading" class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Indlæser samtaler...</p>
+      </div>
+
+      <!-- Empty state -->
+      <div *ngIf="!loading && conversations.length === 0" class="cb-empty-state">
+        <mat-icon>chat_bubble_outline</mat-icon>
+        <h2 class="cb-text-gradient">Ingen samtaler</h2>
+        <p>Du har ikke sendt eller modtaget nogen beskeder endnu.</p>
+        <button mat-raised-button color="primary" routerLink="/">
+          Find en cykel
+        </button>
+      </div>
+
+      <!-- Conversations list -->
+      <div *ngIf="!loading && conversations.length > 0" class="conversations-list">
+        <div 
+          *ngFor="let conversation of conversations" 
+          class="conversation-item"
+          [class.unread]="conversation.unreadCount > 0"
+          (click)="openChat(conversation.userId, conversation.firstName, conversation.lastName)">
+          
+          <div class="conversation-avatar">
+            <mat-icon>person</mat-icon>
+          </div>
+          
+          <div class="conversation-details">
+            <div class="conversation-header">
+              <span class="username">{{ conversation.firstName }} {{ conversation.lastName }}</span>
+              <span class="timestamp">{{ conversation.lastMessageDate | date:'short' }}</span>
+            </div>
+            <div class="conversation-preview">
+              <p class="last-message">{{ conversation.lastMessage }}</p>
+              <span *ngIf="conversation.unreadCount > 0" class="unread-badge">
+                {{ conversation.unreadCount }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

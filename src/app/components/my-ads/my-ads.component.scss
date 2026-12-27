@@ -1,0 +1,118 @@
+.my-ads-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .payment-method {
+      min-width: 240px;
+      flex: 1;
+    }
+  }
+
+  .batch-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  .ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .ad-item {
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #667eea;
+        outline-offset: 2px;
+      }
+
+      .expiry {
+        color: #555;
+        margin: 0;
+      }
+
+      .ad-actions {
+        margin-top: 0.75rem;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  .empty {
+    text-align: center;
+    color: #666;
+    margin: 1.5rem 0;
+  }
+
+  .history-card {
+    margin-top: 1rem;
+
+    .history-empty {
+      color: #666;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .history-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0.75rem;
+        align-items: center;
+        font-size: 0.9rem;
+
+        .status {
+          padding: 0.1rem 0.5rem;
+          border-radius: 999px;
+          background: #eee;
+
+          &.ok {
+            background: #dff6e4;
+            color: #1b7a31;
+          }
+
+          &.fail {
+            background: #fde3e3;
+            color: #9f1c1c;
+          }
+        }
+
+        .time {
+          color: #666;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}

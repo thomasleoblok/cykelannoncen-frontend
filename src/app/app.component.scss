@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  padding-top: 72px;
+}
+
+.account-warning-banner {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background-color: #ff9800;
+  color: #fff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .resend-btn {
+    margin-left: 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 4px;
+    padding: 0 12px;
+    line-height: 30px;
+    height: 30px;
+    
+    &:hover:not([disabled]) {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    &[disabled] {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.app-shell.has-warning {
+  .app-content {
+    padding-top: calc(72px + 44px);
+  }
+}
+
+@media (max-width: 960px) {
+  .app-content {
+    padding-top: 64px;
+  }
+  .account-warning-banner {
+    top: 64px;
+  }
+  .app-shell.has-warning {
+    .app-content {
+      padding-top: calc(64px + 44px);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .app-content {
+    padding-top: 60px;
+  }
+  .account-warning-banner {
+    top: 60px;
+  }
+  .app-shell.has-warning {
+    .app-content {
+      padding-top: calc(60px + 44px);
+    }
+  }
+}
+
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3000;
+  background: rgba(20, 20, 20, 0.97);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.consent-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 860px) {
+  .consent-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

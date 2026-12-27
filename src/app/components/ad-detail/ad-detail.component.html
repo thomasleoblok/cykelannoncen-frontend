@@ -1,0 +1,356 @@
+<div class="ad-detail-page cb-page-container" *ngIf="!loading && ad">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="image-gallery-container">
+      <div class="image-container">
+        <img [src]="allImages[currentImageIndex]" 
+             [alt]="ad.bike.brand + ' ' + ad.bike.model"
+             class="main-image">
+        
+        <!-- Carousel Controls -->
+        <button *ngIf="allImages.length > 1" mat-icon-button class="carousel-btn prev-btn" (click)="prevImage()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button *ngIf="allImages.length > 1" mat-icon-button class="carousel-btn next-btn" (click)="nextImage()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <span *ngIf="ad.hasHighlightedBadge && ad.adType === 'Quick'" class="badge fire-badge">
+          <mat-icon>local_fire_department</mat-icon>
+          HOT
+        </span>
+        <span *ngIf="ad.hasHighlightedBadge && ad.adType !== 'Quick'" class="badge badge-{{ad.adType | lowercase}}">
+          {{ad.adType}}
+        </span>
+      </div>
+      
+      <!-- Thumbnails -->
+      <div class="thumbnails-container" *ngIf="allImages.length > 1">
+        <div *ngFor="let img of allImages; let i = index" 
+             class="thumbnail" 
+             [class.active]="i === currentImageIndex"
+             (click)="setCurrentImage(i)">
+          <img [src]="img" [alt]="'Thumbnail ' + (i + 1)">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-info">
+      <div class="breadcrumb">
+        <a routerLink="/">Forside</a>
+        <mat-icon>chevron_right</mat-icon>
+        <a routerLink="/search">Søg</a>
+        <mat-icon>chevron_right</mat-icon>
+        <span>{{ad.bike.brand}} {{ad.bike.model}}</span>
+      </div>
+
+      <div class="title-container">
+        <h1 class="bike-title cb-text-gradient">{{ad.bike.brand}} {{ad.bike.model}}</h1>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span *ngIf="ad.status === 2" class="sold-badge">SOLGT</span>
+          <span *ngIf="ad.bike.hasReceipt" class="receipt-badge" style="background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; border-radius: 4px; padding: 4px 8px; font-weight: 500; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;"><mat-icon style="font-size: 16px; width: 16px; height: 16px;">receipt</mat-icon> Kvittering haves</span>
+          <span *ngIf="ad.bike.hasFrameNumber" class="framenumber-badge" style="background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; border-radius: 4px; padding: 4px 8px; font-weight: 500; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;"><mat-icon style="font-size: 16px; width: 16px; height: 16px;">verified_user</mat-icon> Stelnummer oplyst</span>
+        </div>
+      </div>
+      
+      <div class="quick-stats">
+        <div class="stat">
+          <mat-icon>calendar_today</mat-icon>
+          <span>{{ad.bike.year}}</span>
+        </div>
+        <div class="stat">
+          <mat-icon>pedal_bike</mat-icon>
+          <span>{{getBikeTypeName(ad.bike.type)}}</span>
+        </div>
+        <div class="stat">
+          <mat-icon>star</mat-icon>
+          <span>{{getConditionText(ad.bike.condition)}}</span>
+        </div>
+        <div class="stat">
+          <mat-icon>location_on</mat-icon>
+          <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + ad.city + ',+Danmark'" target="_blank" rel="noopener noreferrer">{{ad.city}}</a>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price">{{ad.price | number:'1.0-0'}} kr.</div>
+      </div>
+
+      <div class="action-buttons">
+        <button *ngIf="!isOwnAd()" mat-raised-button color="primary" class="contact-btn" (click)="contactSeller()">
+          <mat-icon>mail</mat-icon>
+          Kontakt sælger
+        </button>
+        <button *ngIf="isOwnAd()" mat-raised-button color="accent" class="edit-btn" (click)="editAd()">
+          <mat-icon>edit</mat-icon>
+          Rediger annonce
+        </button>
+        <button *ngIf="!isCheckingFavorite" mat-raised-button 
+                [class.favorite-btn]="!isFavorited"
+                [class.favorited-btn]="isFavorited"
+                (click)="saveFavorite()">
+          <mat-icon>{{isFavorited ? 'favorite' : 'favorite_border'}}</mat-icon>
+          {{isFavorited ? 'Gemt' : 'Gem annonce'}}
+        </button>
+        <button mat-icon-button class="share-btn" (click)="shareAd()">
+          <mat-icon>share</mat-icon>
+        </button>
+        <button mat-icon-button
+                class="report-btn"
+                aria-label="Rapporter annonce anonymt"
+                title="Rapporter annonce anonymt"
+                (click)="reportAdAnonymously()">
+          <mat-icon>flag</mat-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="content-grid">
+    <!-- Left Column -->
+    <div class="left-column">
+      <!-- Specifications -->
+      <mat-card class="specs-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>build</mat-icon>
+            Specifikationer
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Mærke</span>
+              <span class="spec-value">{{ad.bike.brand}}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Model</span>
+              <span class="spec-value">{{ad.bike.model}}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Type</span>
+              <span class="spec-value">{{getBikeTypeName(ad.bike.type)}}</span>
+            </div>
+            <div class="spec-item" *ngIf="ad.bike.size">
+              <span class="spec-label">Størrelse</span>
+              <span class="spec-value">{{ad.bike.size}}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Årgang</span>
+              <span class="spec-value">{{ad.bike.year}}</span>
+            </div>
+            <div class="spec-item" *ngIf="ad.bike.frameMaterial">
+              <span class="spec-label">Stelmateriale</span>
+              <span class="spec-value">{{ad.bike.frameMaterial}}</span>
+            </div>
+            <div class="spec-item" *ngIf="ad.bike.wheelSize">
+              <span class="spec-label">Hjulstørrelse</span>
+              <span class="spec-value">{{ad.bike.wheelSize}}</span>
+            </div>
+            <div class="spec-item" *ngIf="ad.bike.gearCount">
+              <span class="spec-label">Antal gear</span>
+              <span class="spec-value">{{ad.bike.gearCount}}</span>
+            </div>              <div class="spec-item" *ngIf="ad.bike.gearGroup">
+                <span class="spec-label">Geargruppe</span>
+                <span class="spec-value">{{ad.bike.gearGroup}}</span>
+              </div>
+              <div class="spec-item" *ngIf="ad.bike.brakeSystem">
+                <span class="spec-label">Bremsesystem</span>
+                <span class="spec-value">{{ad.bike.brakeSystem}}</span>
+              </div>
+              <div class="spec-item" *ngIf="ad.bike.brakeGroup">
+                <span class="spec-label">Bremsegruppe</span>
+                <span class="spec-value">{{ad.bike.brakeGroup}}</span>
+                </div>
+                <!-- Nye entusiast-felter -->
+                <div class="spec-item" *ngIf="ad.bike.weight">
+                  <span class="spec-label">Vægt</span>
+                  <span class="spec-value">{{ad.bike.weight}} kg</span>
+                </div>
+                <div class="spec-item" *ngIf="ad.bike.color">
+                  <span class="spec-label">Farve</span>
+                  <span class="spec-value">{{ad.bike.color}}</span>
+                </div>
+                <div class="spec-item" *ngIf="ad.bike.cassette">
+                  <span class="spec-label">Kassette</span>
+                  <span class="spec-value">{{ad.bike.cassette}}</span>
+                </div>
+                <div class="spec-item" *ngIf="ad.bike.crankset">
+                  <span class="spec-label">Kranksæt</span>
+                  <span class="spec-value">{{ad.bike.crankset}}</span>
+                </div>
+            <div class="spec-item">
+              <span class="spec-label">Stand</span>
+              <span class="spec-value">
+                <div class="condition-rating">
+                  <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                            [class.filled]="ad.bike.condition && star <= ad.bike.condition">
+                    {{ad.bike.condition && star <= ad.bike.condition ? 'star' : 'star_border'}}
+                  </mat-icon>
+                  <span>({{getConditionText(ad.bike.condition)}})</span>
+                </div>
+              </span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Description -->
+      <mat-card class="description-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>description</mat-icon>
+            Beskrivelse
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="description-text">{{ad.bike.description}}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Ad Information -->
+      <mat-card class="ad-info-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>info</mat-icon>
+            Annonce information
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <mat-icon>event</mat-icon>
+              <div>
+                <div class="info-label">Oprettet</div>
+                <div class="info-value">{{ad.createdAt | date:'dd. MMM yyyy'}}</div>
+              </div>
+            </div>
+            <div class="info-item" *ngIf="ad.expiresAt">
+              <mat-icon>schedule</mat-icon>
+              <div>
+                <div class="info-label">Udløber</div>
+                <div class="info-value">{{ad.expiresAt | date:'dd. MMM yyyy'}}</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <!-- Seller Information -->
+      <mat-card class="seller-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="seller-avatar">account_circle</mat-icon>
+          <mat-card-title>Sælger</mat-card-title>
+          <mat-card-subtitle>Privat</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="seller-info" *ngIf="user">
+            <h3><a [routerLink]="['/user-profile', user.userId]">{{user.firstName}} {{user.lastName}}</a></h3>
+            
+            <div class="seller-details">
+              <div class="detail-item">
+                <mat-icon>location_on</mat-icon>
+                <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + (user.city || ad.city) + ',+Danmark'" target="_blank" rel="noopener noreferrer">{{user.city || ad.city}}</a>
+              </div>
+              <div class="detail-item" *ngIf="isContactInfoVisible && user.phoneNumber">
+                <mat-icon>phone</mat-icon>
+              <span>{{user.phoneNumber}}</span>
+              </div>
+              <div class="detail-item" *ngIf="isContactInfoVisible">
+                <mat-icon>email</mat-icon>
+                <span>{{user.email}}</span>
+              </div>
+              <div class="detail-item" *ngIf="!isContactInfoVisible">
+                <mat-icon>visibility_off</mat-icon>
+                <span>Kontaktoplysninger er skjult</span>
+              </div>
+              <div class="detail-item">
+                <mat-icon>calendar_today</mat-icon>
+                <span>Medlem siden januar 2024</span>
+              </div>
+            </div>
+
+            <button *ngIf="!isContactInfoVisible"
+                    mat-stroked-button
+                    color="primary"
+                    class="full-width-btn"
+                    [disabled]="isLoadingContactInfo"
+                    (click)="revealContactInfo()">
+              <mat-icon>visibility</mat-icon>
+              {{ isLoadingContactInfo ? 'Henter kontaktoplysninger...' : 'Vis kontaktoplysninger' }}
+            </button>
+
+            <button mat-raised-button color="primary" class="full-width-btn" (click)="contactSeller()">
+              <mat-icon>mail</mat-icon>
+              Send besked
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Safety Tips -->
+      <mat-card class="tips-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>security</mat-icon>
+            Sikkerhedstips
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ul class="tips-list">
+            <li>
+              <mat-icon>check_circle</mat-icon>
+              <span>Mød altid sælger personligt</span>
+            </li>
+            <li>
+              <mat-icon>check_circle</mat-icon>
+              <span>Prøv cyklen før køb</span>
+            </li>
+            <li>
+              <mat-icon>check_circle</mat-icon>
+              <span>Betal aldrig på forhånd</span>
+            </li>
+            <li>
+              <mat-icon>check_circle</mat-icon>
+              <span>Check stelnummer</span>
+            </li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Similar Ads -->
+  <section class="similar-ads-section" *ngIf="similarAds && similarAds.length > 0">
+    <h2 class="cb-section-title">
+      <mat-icon>explore</mat-icon>
+      Lignende cykler
+    </h2>
+    <div class="similar-ads-grid">
+      <app-ad-mini-card *ngFor="let similarAd of similarAds" [ad]="similarAd"></app-ad-mini-card>
+    </div>
+  </section>
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <mat-spinner></mat-spinner>
+  <p>Indlæser annonce...</p>
+</div>
+
+<!-- Error State -->
+<div class="error-container" *ngIf="!loading && !ad">
+  <mat-icon>error_outline</mat-icon>
+  <h2 class="cb-text-gradient">Annonce ikke fundet</h2>
+  <p>Den annonce du leder efter eksisterer ikke eller er blevet slettet.</p>
+  <button mat-raised-button color="primary" routerLink="/">
+    <mat-icon>home</mat-icon>
+    Gå til forsiden
+  </button>
+</div>
+
+

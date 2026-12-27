@@ -1,0 +1,118 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="auth-form">
+  <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Fornavn</mat-label>
+          <input matInput formControlName="firstName" placeholder="Indtast fornavn" required>
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="userForm.controls['firstName'].hasError('required')">
+            Fornavn er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['firstName'].hasError('minlength')">
+            Fornavn skal være mindst 2 karakterer
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['firstName'].hasError('maxlength')">
+            Fornavn må højst være 50 karakterer
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Efternavn</mat-label>
+          <input matInput formControlName="lastName" placeholder="Indtast efternavn" required>
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="userForm.controls['lastName'].hasError('required')">
+            Efternavn er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['lastName'].hasError('minlength')">
+            Efternavn skal være mindst 2 karakterer
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['lastName'].hasError('maxlength')">
+            Efternavn må højst være 50 karakterer
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input type="email" matInput formControlName="email" placeholder="Indtast email" required>
+          <mat-icon matSuffix>mail</mat-icon>
+          <mat-error *ngIf="userForm.controls['email'].hasError('required')">
+            Email er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['email'].hasError('email')">
+            Indtast en gyldig email adresse
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['email'].hasError('alreadyRegistered')">
+            Denne email er allerede i brug
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" placeholder="Indtast password" required />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="clickEvent($event)"
+            type="button"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hide()"
+          >
+            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="userForm.controls['password'].hasError('required')">
+            Password er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['password'].hasError('minlength')">
+            Password skal være mindst 8 karakterer
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['password'].hasError('maxlength')">
+            Password må højst være 32 karakterer
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Gentag password</mat-label>
+          <input matInput [type]="hideConfirm() ? 'password' : 'text'" formControlName="confirmPassword" placeholder="Gentag password" required />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="clickConfirmEvent($event)"
+            type="button"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hideConfirm()"
+          >
+            <mat-icon>{{hideConfirm() ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="userForm.controls['confirmPassword'].hasError('required')">
+            Gentag venligst password
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Telefonnummer</mat-label>
+          <input type="tel" matInput formControlName="phoneNumber" placeholder="Indtast telefonnummer" pattern="^[0-9]{8,}$">
+          <mat-icon matSuffix>phone</mat-icon>
+          <mat-error *ngIf="userForm.controls['phoneNumber'].hasError('required')">
+            Telefonnummer er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['phoneNumber'].hasError('pattern')">
+            Telefonnummer skal være mindst 8 cifre
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>By</mat-label>
+          <input matInput formControlName="city" placeholder="Indtast din by" required>
+          <mat-icon matSuffix>location_city</mat-icon>
+          <mat-error *ngIf="userForm.controls['city'].hasError('required')">
+            By er påkrævet
+          </mat-error>
+          <mat-error *ngIf="userForm.controls['city'].hasError('minlength')">
+            Bynavn skal være mindst 2 karakterer
+          </mat-error>
+        </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" class="full-width opret-button" [disabled]="isLoading">
+    <span *ngIf="!isLoading">Opret bruger</span>
+    <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+  </button>
+</form>
+   

@@ -1,0 +1,25 @@
+
+
+
+<!-- src/app/ad-list/ad-list.component.html -->
+
+<div class="cb-page-container" *ngIf="ads && ads.length; else noAds">
+      <mat-list>
+        <mat-list-item *ngFor="let ad of ads">
+            <app-ad-mini-card [ad]="ad"></app-ad-mini-card> 
+        </mat-list-item>
+      </mat-list>
+      
+    </div>
+    
+    <ng-template #noAds>
+      <div class="cb-empty-state">
+        <mat-icon>search_off</mat-icon>
+        <h2 class="cb-text-gradient">Ingen resultater</h2>
+        <p>Vi kunne dæsværre ikke finde nogen annoncer, der matcher din søgning.</p>
+        <button mat-raised-button color="primary" routerLink="/">
+          Nulstil søgning
+        </button>
+      </div>
+    </ng-template>
+    

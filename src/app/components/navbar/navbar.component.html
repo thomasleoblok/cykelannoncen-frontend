@@ -1,0 +1,70 @@
+<mat-toolbar class="navbar cb-on-color">
+  <mat-toolbar-row>
+    <span class="navbar-title" (click)="navigateTo('/')" style="cursor: pointer;">Cykelannoncen</span>
+    <span class="spacer"></span>
+    
+    <!-- Burger Menu Button for small screens -->
+    <button mat-icon-button (click)="toggleSidenav()" class="menu-button" aria-label="Åbn menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <!-- Regular Nav Items for larger screens -->
+    <span class="create-ad big-screen" [routerLink]="['/ad-create']">Opret annonce</span>
+    <ng-container *ngIf="user; else loggedOut">
+      <span class="nav-link big-screen" [routerLink]="['/my-ads']">
+        <mat-icon class="nav-icon">inventory_2</mat-icon>
+        <span class="nav-text">Mine annoncer</span>
+      </span>
+      <span class="nav-link big-screen" [routerLink]="['/favorites']">
+        <mat-icon class="nav-icon">favorite</mat-icon>
+        <span class="nav-text">Favoritter</span>
+      </span>
+      <span class="nav-link big-screen" *ngIf="isAdmin" [routerLink]="['/admin']">
+        <mat-icon class="nav-icon">admin_panel_settings</mat-icon>
+        <span class="nav-text">Admin</span>
+      </span>
+      <div class="chat-icon-wrapper big-screen" (click)="navigateToMessages()">
+        <mat-icon class="nav-icon">chat</mat-icon>
+        <span *ngIf="unreadCount > 0" class="custom-badge">{{unreadCount}}</span>
+      </div>
+      <button mat-icon-button class="icon-action big-screen" [routerLink]="['/user-profile', user.userId]" aria-label="Min profil">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <button mat-icon-button class="icon-action big-screen" (click)="logout()" aria-label="Log ud">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </ng-container>
+    <ng-template #loggedOut>
+      <button mat-icon-button class="icon-action big-screen" [routerLink]="['/signup-login']" aria-label="Log ind">
+        <mat-icon>login</mat-icon>
+      </button>
+    </ng-template>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<!-- Sidenav Content for Small Screens -->
+<mat-sidenav-container class="sidenav-container" [class.menu-open]="isSidenavOpen">
+  <mat-sidenav #sidenav mode="over" (openedChange)="onSidenavOpenedChange($event)">
+    <mat-nav-list>
+      <a mat-list-item [routerLink]="['/']" (click)="sidenav.close()">Forside</a>
+      <a mat-list-item [routerLink]="['/ad-create']" (click)="sidenav.close()">Opret annonce</a>
+      <ng-container *ngIf="user; else loggedOutSmall">
+        <a mat-list-item [routerLink]="['/favorites']" (click)="sidenav.close()">Favoritter</a>
+        <a mat-list-item [routerLink]="['/my-ads']" (click)="sidenav.close()">Mine annoncer</a>
+        <a mat-list-item *ngIf="isAdmin" [routerLink]="['/admin']" (click)="sidenav.close()">Admin</a>
+        <a mat-list-item [routerLink]="['/messages']" (click)="sidenav.close()">
+          Beskeder
+          <span *ngIf="unreadCount > 0" class="custom-badge-small">{{unreadCount}}</span>
+        </a>
+        <a mat-list-item [routerLink]="['/user-profile', user.userId]" (click)="sidenav.close()">Min Profil</a>
+        <a mat-list-item (click)="logout(); sidenav.close()">Log ud</a>
+      </ng-container>
+      <ng-template #loggedOutSmall>
+        <a mat-list-item [routerLink]="['/signup-login']" (click)="sidenav.close()">Log in</a>
+      </ng-template>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <!-- Main content -->
+  </mat-sidenav-content>
+</mat-sidenav-container>

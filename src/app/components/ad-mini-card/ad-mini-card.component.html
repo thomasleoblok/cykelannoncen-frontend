@@ -1,0 +1,45 @@
+<mat-card [routerLink]="['/ad', ad.slug || ad.adId]" class="mini-card ad-type-{{ ad.adType }}" [class.boosted-card]="ad.isBoosted" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title-group>
+      <mat-card-title>
+        <span class="cb-text-gradient">{{ad.bike.brand}} {{ad.bike.model}}</span>
+        <span *ngIf="ad.hasHighlightedBadge && ad.adType === 'Quick'" class="badge fire-badge">
+          <mat-icon>local_fire_department</mat-icon>
+          HOT
+        </span>
+        <span *ngIf="ad.hasHighlightedBadge && ad.adType !== 'Quick'" class="badge badge-{{ad.adType | lowercase}}">{{ad.adType}}</span>
+      </mat-card-title>
+      <mat-card-subtitle>
+        <mat-icon class="location-icon">location_on</mat-icon>
+        <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + ad.city + ',+Danmark'" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">{{ad.city}}</a>
+      </mat-card-subtitle>
+    </mat-card-title-group>
+  </mat-card-header>
+  
+  <div class="card-image-container">
+    <img class="card-image" [src]="ad.imageUrl || 'https://material.angular.io/assets/img/examples/shiba2.jpg'" [alt]="'Billede af ' + ad.bike.brand + ' ' + ad.bike.model">
+    <div *ngIf="ad.status === 2" class="sold-overlay">
+      <span>SOLGT</span>
+    </div>
+  </div>
+
+  <mat-card-content>
+    <span class="price">{{ad.price | number:'1.0-0'}} kr.</span>
+    
+    <div class="bike-info">
+      <div class="info-item">
+        <mat-icon>calendar_today</mat-icon>
+        <span>Årgang {{ad.bike.year || 'N/A'}}</span>
+      </div>
+      <div *ngIf="ad.bike.condition" class="info-item">
+        <mat-icon>star</mat-icon>
+        <span>Stand: {{ad.bike.condition}}/5</span>
+      </div>
+    </div>
+
+    <div *ngIf="ad.expiresAt" class="expires-info">
+      <mat-icon>schedule</mat-icon>
+      Udløber: {{ad.expiresAt | date:'dd/MM/yyyy'}}
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,214 @@
+﻿<div class="ad-edit-container cb-page-container">
+  <div class="ad-edit-header">
+    <h1 class="cb-text-gradient">Rediger annonce</h1>
+    <p>Opdater dine annonceoplysninger. Kun ejeren kan redigere denne annonce.</p>
+  </div>
+
+  <mat-card *ngIf="!loading && ad" class="edit-card">
+    <mat-card-content>
+      <form [formGroup]="bikeFormGroup" class="edit-form">
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Mærke</mat-label>
+          <input matInput formControlName="brand" placeholder="Angiv mærke" list="brandList" autocomplete="off">
+          <mat-hint>Begynd at skrive eller vælg fra listen &mdash; du kan altid taste selv</mat-hint>
+          <mat-error *ngIf="bikeFormGroup.get('brand')?.hasError('required')">Mærke er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('brand')?.hasError('pattern')">Mærke må kun indeholde bogstaver, tal, mellemrum, bindestreg, apostrof og punktum</mat-error>
+        </mat-form-field>
+<datalist id="brandList">
+          <option *ngFor="let b of brandSuggestions" [value]="b"></option>
+        </datalist>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Model</mat-label>
+          <input matInput formControlName="model" placeholder="Angiv model">
+          <mat-error *ngIf="bikeFormGroup.get('model')?.hasError('required')">Model er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('model')?.hasError('pattern')">Model må kun indeholde bogstaver, tal, mellemrum og almindelige tegn (- . / + ())</mat-error>
+        </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>År</mat-label>
+          <input matInput type="number" formControlName="year" placeholder="År">
+          <mat-error *ngIf="bikeFormGroup.get('year')?.hasError('required')">Årstal er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('year')?.hasError('min') || bikeFormGroup.get('year')?.hasError('max')">Årstal skal være mellem {{ bikeYearMin }} og {{ bikeYearMax }}</mat-error>
+        </mat-form-field>
+
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let option of bikeTypeOptions" [value]="option.value">{{ option.label }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="bikeFormGroup.get('type')?.hasError('required')">Vælg en cykeltype</mat-error>
+        </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Størrelse (cm)</mat-label>
+          <input matInput formControlName="size" placeholder="Stelstørrelse, f.eks. 56 eller L">
+          <mat-error *ngIf="bikeFormGroup.get('size')?.hasError('required')">Størrelse er påkrævet</mat-error>
+        </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Stelmateriale</mat-label>
+          <mat-select formControlName="frameMaterial">
+            <mat-option value="">Ikke angivet</mat-option>
+            <mat-option *ngFor="let option of bikeFrameMaterialOptions" [value]="option.value">{{ option.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+<mat-form-field appearance="outline" class="third-width condition-field">
+          <mat-label>Stand</mat-label>
+          <mat-select formControlName="condition">
+            <mat-option *ngFor="let option of bikeConditionOptions" [value]="option.value">{{ option.label }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="bikeFormGroup.get('condition')?.hasError('required')">Vælg cyklens stand</mat-error>
+        </mat-form-field>
+          <mat-form-field appearance="outline" class="third-width">
+            <mat-label>Farve</mat-label>
+            <mat-select formControlName="color">
+              <mat-option value="">Ikke angivet</mat-option>
+              <mat-option *ngFor="let opt of bikeColorOptions" [value]="opt.value">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span [style]="'display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; background: ' + opt.hex"></span>
+                  {{ opt.label }}
+                 </div>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>By</mat-label>
+          <input matInput formControlName="city" placeholder="Angiv by">
+          <mat-error *ngIf="bikeFormGroup.get('city')?.hasError('required')">By er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('city')?.hasError('pattern')">By må kun indeholde bogstaver, mellemrum og bindestreg</mat-error>
+        </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+          <mat-label>Pris (kr.)</mat-label>
+          <input matInput type="number" formControlName="price" placeholder="Pris i kroner">
+          <mat-error *ngIf="bikeFormGroup.get('price')?.hasError('required')">Pris er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('price')?.hasError('min')">Prisen skal være mindst 1 kr.</mat-error>
+        </mat-form-field>
+        <div *ngIf="ad.adType === 'Premium' || ad.adType === 'premium'" class="premium-specs-container">
+          <h4 class="cb-text-gradient">Ekstra specifikationer (Premium)</h4>
+          <div class="specs-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Vægt (kg)</mat-label>
+                  <input matInput formControlName="weight" placeholder="F.eks. 7,5 (valgfrit)" (input)="replaceComma($event, bikeFormGroup, 'weight')">
+                  <mat-icon matPrefix>scale</mat-icon>
+                  <mat-hint>(Valgfrit)</mat-hint>
+                </mat-form-field>
+
+              <mat-form-field appearance="outline">              <mat-label>Hjulstørrelse (valgfrit)</mat-label>
+              <input matInput formControlName="wheelSize" placeholder="F.eks. 28 tommer, 700c">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Geargruppe (valgfrit)</mat-label>
+              <input matInput formControlName="gearGroup" placeholder="F.eks. Shimano Ultegra R8100, SRAM Red eTap" list="gearList" autocomplete="off">
+            </mat-form-field>
+            <datalist id="gearList">
+              <option *ngFor="let g of gearSuggestions" [value]="g"></option>
+            </datalist>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Antal gear (valgfrit)</mat-label>
+              <input matInput type="number" formControlName="gearCount" placeholder="Antal gear">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bremsesystem (valgfrit)</mat-label>
+              <mat-select formControlName="brakeSystem">
+                <mat-option value="">Ikke angivet</mat-option>
+                <mat-option *ngFor="let opt of brakeSystemOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bremsegruppe (valgfrit)</mat-label>
+              <input matInput formControlName="brakeGroup" placeholder="F.eks. Shimano Dura-Ace, SRAM Force" list="brakeList" autocomplete="off">
+            </mat-form-field>
+            <datalist id="brakeList">
+              <option *ngFor="let b of brakeSuggestions" [value]="b"></option>
+            </datalist>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Kassette bagpå</mat-label>
+              <input matInput formControlName="cassette" placeholder="F.eks. 11-32T, 10-52T">
+              <mat-icon matPrefix>settings_overscan</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Kranksæt foran</mat-label>
+              <input matInput formControlName="crankset" placeholder="F.eks. 50/34T eller 32T">
+              <mat-icon matPrefix>settings_input_component</mat-icon>
+            </mat-form-field>
+          </div>
+        </div>
+
+<div class="advanced-specs-standalone">
+          <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 1.1rem; color: #333;">
+            <mat-icon>settings_suggest</mat-icon>
+            Specifikationer for cykelkendere (Valgfrit)
+          </h4>
+
+          <div class="ad-form-grid">
+            <div class="checkbox-box half-width">
+              <mat-icon style="margin-right: 8px;">verified_user</mat-icon>
+              <mat-checkbox formControlName="hasFrameNumber" color="primary">Stelnummer oplyst</mat-checkbox>
+            </div>
+
+            <div class="checkbox-box half-width">
+              <mat-icon style="margin-right: 8px;">receipt</mat-icon>
+              <mat-checkbox formControlName="hasReceipt" color="primary">Kvittering på cykel haves</mat-checkbox>
+            </div>
+          </div>
+        </div>
+
+<mat-form-field appearance="outline" class="full-width">
+          <mat-label>Beskrivelse</mat-label>
+          <textarea matInput formControlName="description" rows="5" placeholder="Beskriv cyklen"></textarea>
+          <mat-hint>{{ bikeFormGroup.controls['description'].value?.length || 0 }}/{{ bikeDescriptionMaxLength }}</mat-hint>
+          <mat-error *ngIf="bikeFormGroup.get('description')?.hasError('required')">Beskrivelse er påkrævet</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('description')?.hasError('minlength')">Beskrivelsen skal være mindst {{ bikeDescriptionMinLength }} tegn</mat-error>
+          <mat-error *ngIf="bikeFormGroup.get('description')?.hasError('maxlength')">Beskrivelsen må maks være {{ bikeDescriptionMaxLength }} tegn</mat-error>
+        </mat-form-field>
+
+
+</form>
+
+      <div class="image-section">
+        <h3 class="cb-section-title">Billeder</h3>
+        <p>Maks {{ maxImages }} billeder for denne annonce. Du kan tilføje {{ availableImageSlots }} mere.</p>
+
+        <div class="existing-image-list" *ngIf="existingImageUrls.length > 0">
+          <div class="image-item" *ngFor="let imageUrl of existingImageUrls; let i = index">
+            <img [src]="imageUrl" alt="Eksisterende annoncebillede">
+            <button type="button" class="remove-btn" (click)="removeExistingImage(imageUrl, i)">Slet</button>
+          </div>
+        </div>
+
+        <div class="upload-container">
+          <button type="button" mat-raised-button color="accent" (click)="takePicture()" class="camera-btn" [disabled]="availableImageSlots === 0">
+            <mat-icon>add_photo_alternate</mat-icon>
+            Vælg eller tag billede
+          </button>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden [disabled]="availableImageSlots === 0" (change)="onFilesChanged($event)">
+        </div>
+
+        <div class="image-preview" *ngIf="previewImages.length > 0">
+          <div *ngFor="let img of previewImages; let i = index" class="image-item">
+            <img [src]="img" alt="Nyt billede">
+            <button type="button" class="remove-btn" (click)="removeImage(i)">Fjern</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-button type="button" (click)="cancel()" [disabled]="submitting">Annuller</button>
+        <button mat-raised-button color="white" class="submit-btn" type="button" (click)="submitUpdate()" [disabled]="submitting">
+          <mat-icon>save</mat-icon>
+          Gem ændringer
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="loading-state" *ngIf="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="48"></mat-progress-spinner>
+  </div>
+</div>
+
+

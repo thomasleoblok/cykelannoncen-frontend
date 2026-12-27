@@ -1,0 +1,46 @@
+<div class="favorites-page cb-page-container">
+  <div class="header">
+    <h1 class="cb-text-on-color">Mine Favoritter</h1>
+    <p class="subtitle">Her er dine gemte annoncer</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Henter favoritter...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <h2 class="cb-text-gradient">Fejl</h2>
+    <p>{{error}}</p>
+    <button mat-raised-button color="primary" (click)="loadFavorites()">
+      Prøv igen
+    </button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && favorites.length === 0" class="cb-empty-state">
+    <mat-icon>favorite_border</mat-icon>
+    <h2 class="cb-text-gradient">Ingen favoritter endnu</h2>
+    <p>Når du gemmer annoncer som favoritter, vises de her</p>
+    <button mat-raised-button color="primary" routerLink="/">
+      Gå til forsiden og find cykler
+    </button>
+  </div>
+
+  <!-- Favorites Grid -->
+  <div *ngIf="!loading && !error && favorites.length > 0" class="favorites-grid">
+    <div *ngFor="let ad of favorites" class="favorite-card" (click)="navigateToAd(ad.slug || ad.adId)">
+      <app-ad-mini-card [ad]="ad"></app-ad-mini-card>
+      <button 
+        mat-icon-button 
+        class="remove-btn" 
+        (click)="removeFavorite(ad, $event)"
+        matTooltip="Fjern fra favoritter">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

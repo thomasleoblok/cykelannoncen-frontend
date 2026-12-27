@@ -1,0 +1,131 @@
+<!-- src/app/components/chat-window/chat-window.component.html -->
+<div class="chat-window-container cb-page-container">
+  <mat-card>
+    <!-- Chat Header -->
+    <mat-card-header class="chat-header cb-on-color">
+      <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-user-info">
+        <div class="user-avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="user-details">
+          <h3>{{ otherFirstName }} {{ otherLastName }}</h3>
+          <span class="user-status" [class.online]="isUserOnline">
+            {{ isUserOnline ? 'Online' : 'Offline' }}
+          </span>
+          <!-- Annonce info hvis relevant -->
+          <div class="ad-info" *ngIf="adId && adTitle">
+            <mat-icon>pedal_bike</mat-icon>
+            <a [routerLink]="['/ad', adId]" class="ad-link">{{ adTitle }}</a>
+          </div>
+        </div>
+        <!-- Kontakt info toggle -->
+        <button mat-button (click)="toggleContactInfo()" class="contact-toggle" [matTooltip]="showContactInfo ? 'Skjul kontaktoplysninger' : 'Vis kontaktoplysninger'">
+          <mat-icon>{{ showContactInfo ? 'visibility_off' : 'visibility' }}</mat-icon>
+          <span class="contact-text">{{ showContactInfo ? 'Skjul info' : 'Vis kontaktinfo' }}</span>
+        </button>
+      </div>
+    </mat-card-header>
+
+    <!-- Kontakt info panel -->
+    <div class="contact-info-panel" *ngIf="showContactInfo && contactInfo">
+      <div class="contact-item">
+        <mat-icon>email</mat-icon>
+        <span>{{ contactInfo.email }}</span>
+        <button mat-icon-button (click)="copyToClipboard(contactInfo.email)" matTooltip="Kopiér email">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
+      <div class="contact-item" *ngIf="contactInfo.phone">
+        <mat-icon>phone</mat-icon>
+        <span>{{ contactInfo.phone }}</span>
+        <button mat-icon-button (click)="copyToClipboard(contactInfo.phone)" matTooltip="Kopiér telefon">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Connection Error -->
+    <div class="connection-error" *ngIf="connectionError">
+      <mat-icon>warning</mat-icon>
+      <span>{{ connectionError }}</span>
+      <button mat-icon-button (click)="retryConnection()" *ngIf="connectionError.includes('forbindelse')">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-container" #messagesContainer>
+      <div *ngIf="loadingMessages" class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="!loadingMessages && messages.length === 0" class="empty-state">
+        <mat-icon>chat_bubble_outline</mat-icon>
+        <p>Ingen beskeder endnu</p>
+        <small>Send den første besked for at starte en samtale</small>
+      </div>
+
+      <div *ngIf="!loadingMessages && messages.length > 0" class="messages-list">
+        <ng-container *ngFor="let message of messages; let i = index">
+          <div class="date-separator" *ngIf="isNewDay(i)">
+            <span class="date-badge">{{ message.sentAt | date:'longDate' }}</span>
+          </div>
+          <div 
+            class="message"
+            [class.sent]="message.senderId === currentUserId"
+            [class.received]="message.senderId !== currentUserId">
+            
+            <div class="message-bubble">
+              <p class="message-text" [innerHTML]="message.messageText | linkify"></p>
+              <div class="message-footer">
+                <span class="message-time">{{ message.sentAt | date:'shortTime' }}</span>
+                <mat-icon *ngIf="message.senderId === currentUserId" class="read-status">
+                  {{ message.isRead ? 'done_all' : 'done' }}
+                </mat-icon>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Typing Indicator -->
+        <div class="message received typing-indicator-container" *ngIf="isOtherUserTyping">
+          <div class="message-bubble typing-bubble">
+            <div class="typing-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="message-input-container">
+      <form (ngSubmit)="sendMessage()" class="message-form">
+        <mat-form-field class="message-input" appearance="outline">
+          <mat-label>Skriv en besked...</mat-label>
+          <input 
+            matInput 
+            [(ngModel)]="newMessage" 
+            (ngModelChange)="onTyping()"
+            name="message"
+            maxlength="1000"
+            [disabled]="sending">
+          <mat-hint align="end">{{newMessage.length || 0}}/1000</mat-hint>
+        </mat-form-field>
+        <button 
+          mat-fab 
+          [color]="sending ? 'accent' : (newMessage.trim() ? 'primary' : 'basic')" 
+          type="submit"
+          [disabled]="!newMessage.trim() || sending"
+          [class.sending]="sending">
+          <mat-icon>{{ sending ? 'hourglass_empty' : 'send' }}</mat-icon>
+        </button>
+      </form>
+    </div>
+  </mat-card>
+</div>

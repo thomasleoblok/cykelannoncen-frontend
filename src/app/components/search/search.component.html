@@ -1,0 +1,229 @@
+﻿<div class="search-page">
+  <!-- Search Filters -->
+  <mat-card class="search-filters">
+    <mat-card-content>
+      <div class="filters-header">
+        <h2 class="cb-section-title">
+          <mat-icon>filter_list</mat-icon>
+          Søgefiltre
+        </h2>
+        <button mat-button color="warn" (click)="clearFilters()" *ngIf="getActiveFiltersCount() > 0">
+          <mat-icon>clear</mat-icon>
+          Ryd filtre ({{getActiveFiltersCount()}})
+        </button>
+      </div>
+
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+                <div class="filters-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Mærke</mat-label>
+            <input matInput formControlName="brand" placeholder="F.eks. Trek" (blur)="onSearch()" list="searchBrandList" autocomplete="off">
+            <mat-icon matPrefix>directions_bike</mat-icon>
+          </mat-form-field>
+          <datalist id="searchBrandList">
+            <option *ngFor="let b of brandSuggestions" [value]="b"></option>
+          </datalist>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Model</mat-label>
+            <input matInput formControlName="model" placeholder="F.eks. Domane" (blur)="onSearch()">
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+    
+          <mat-form-field appearance="outline">
+            <mat-label>Type</mat-label>
+            <mat-select formControlName="type" (selectionChange)="onSearch()">
+              <mat-option *ngFor="let option of bikeTypeOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>category</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Stelmateriale</mat-label>
+            <mat-select formControlName="frameMaterial" (selectionChange)="onSearch()">
+              <mat-option value="">Alle</mat-option>
+              <mat-option *ngFor="let option of bikeFrameMaterialOptions" [value]="option.value">
+                {{option.label}}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>layers</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Min. pris</mat-label>
+            <input type="number" matInput formControlName="minPrice" placeholder="0" (blur)="onSearch()">
+            <span matTextPrefix>kr.&nbsp;</span>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Max pris</mat-label>
+            <input type="number" matInput formControlName="maxPrice" placeholder="100000" (blur)="onSearch()">
+            <span matTextPrefix>kr.&nbsp;</span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Stand</mat-label>
+            <mat-select formControlName="condition" multiple (closed)="onSearch()">
+              <mat-option [value]="'1'">Meget slidt</mat-option>
+              <mat-option [value]="'2'">Velbrugt</mat-option>
+              <mat-option [value]="'3'">God stand</mat-option>
+              <mat-option [value]="'4'">Næsten ubrugt</mat-option>
+              <mat-option [value]="'5'">Fabriksny</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Farve</mat-label>
+            <mat-select formControlName="color" (selectionChange)="onSearch()">
+              <mat-option value="">Alle</mat-option>
+              <mat-option *ngFor="let opt of bikeColorOptions" [value]="opt.value">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span [style]="'display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; background: ' + opt.hex"></span>
+                  {{ opt.label }}
+                </div>
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>palette</mat-icon>
+          </mat-form-field>
+
+          <div style="display: flex; align-items: center; margin-bottom: 16px; width: 100%; grid-column: 1 / -1;">
+            <mat-checkbox formControlName="hasReceipt" (change)="onSearch()">Kun annoncer med kvittering</mat-checkbox>
+          </div>
+        </div>
+
+        <div class="premium-filters-label">
+            <mat-icon class="premium-icon">star</mat-icon> Premium Oplysninger
+        </div>
+        
+        <div class="filters-grid premium-grid">
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Kassette</mat-label>
+            <input matInput formControlName="cassette" placeholder="F.eks. 11-32T" (blur)="onSearch()">
+            <mat-icon matPrefix>settings_overscan</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Kranksæt</mat-label>
+            <input matInput formControlName="crankset" placeholder="F.eks. 50/34T" (blur)="onSearch()">
+            <mat-icon matPrefix>settings_input_component</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Hjulstørrelse</mat-label>
+            <input matInput formControlName="wheelSize" placeholder="F.eks. 28" (blur)="onSearch()">
+            <mat-icon matPrefix>panorama_fish_eye</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Antal gear</mat-label>
+            <input type="number" matInput formControlName="gearCount" placeholder="F.eks. 21" (blur)="onSearch()">
+            <mat-icon matPrefix>settings_applications</mat-icon>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Gearsystem</mat-label>
+              <input matInput formControlName="gearGroup" placeholder="F.eks. Shimano Ultegra" (blur)="onSearch()" list="searchGearGroupList" autocomplete="off">
+              <mat-icon matPrefix>settings</mat-icon>
+              <datalist id="searchGearGroupList">
+                <option *ngFor="let option of gearSuggestions" [value]="option"></option>
+              </datalist>
+          </mat-form-field>
+                    <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Bremsesystem</mat-label>
+            <mat-select formControlName="brakeSystem" (selectionChange)="onSearch()">
+              <mat-option value="">Alle</mat-option>
+              <mat-option *ngFor="let opt of brakeSystemOptions" [value]="opt.value">{{opt.label}}</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>speed</mat-icon>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="premium-field">
+            <mat-label>Bremsegruppe</mat-label>
+              <input matInput formControlName="brakeGroup" placeholder="F.eks. Shimano XT" (blur)="onSearch()" list="searchBrakeGroupList" autocomplete="off">
+              <mat-icon matPrefix>build</mat-icon>
+              <datalist id="searchBrakeGroupList">
+                <option *ngFor="let option of brakeSuggestions" [value]="option"></option>
+              </datalist>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit">
+            <mat-icon>search</mat-icon>
+            Søg
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Results Section -->
+  <div class="results-section">
+    <!-- Results Header -->
+    <div class="results-header">
+      <div class="results-info">
+        <h2 class="cb-text-gradient" *ngIf="!loading">{{ totalAds }} {{ totalAds === 1 ? 'resultat' : 'resultater' }}</h2>
+        <h2 class="cb-text-gradient" *ngIf="loading">Indlæser...</h2>
+      </div>
+
+      <form [formGroup]="sortForm" *ngIf="totalAds > 0 && !loading">
+        <mat-form-field appearance="outline" class="sort-field">
+          <mat-label>Sortér efter</mat-label>
+          <mat-select formControlName="sortCriteria" (selectionChange)="onSortChange()">
+            <mat-option value="priceAsc">
+              <mat-icon>trending_up</mat-icon>
+              Pris (Lav til Høj)
+            </mat-option>
+            <mat-option value="priceDesc">
+              <mat-icon>trending_down</mat-icon>
+              Pris (Høj til Lav)
+            </mat-option>
+            <mat-option value="yearAsc">
+              <mat-icon>calendar_today</mat-icon>
+              År (Ældst til Nyest)
+            </mat-option>
+            <mat-option value="yearDesc">
+              <mat-icon>event</mat-icon>
+              År (Nyest til Ældst)
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    </div>
+
+    <!-- Loading State -->
+    <div class="ads-grid" *ngIf="loading">
+      <app-card-skeleton *ngFor="let i of [1,2,3,4,5,6,7,8,9]"></app-card-skeleton>
+    </div>
+
+    <!-- Empty State -->
+    <mat-card class="empty-state" *ngIf="!loading && totalAds === 0">
+      <mat-icon>search_off</mat-icon>
+      <h3 class="cb-text-gradient">Ingen resultater fundet</h3>
+      <p>Prøv at justere dine søgekriterier eller ryd filtrene</p>
+      <button mat-raised-button color="primary" (click)="clearFilters()">
+        <mat-icon>refresh</mat-icon>
+        Ryd filtre
+      </button>
+    </mat-card>
+
+    <!-- Results Grid -->
+    <div class="ads-grid" *ngIf="!loading && totalAds > 0">
+      <app-ad-mini-card *ngFor="let ad of paginatedAds" [ad]="ad"></app-ad-mini-card>
+    </div>
+
+    <!-- Pagination -->
+    <mat-paginator
+      *ngIf="totalAds > 0 && !loading"
+      [length]="totalAds"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      aria-label="Vælg side"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+</div>
+
+
+

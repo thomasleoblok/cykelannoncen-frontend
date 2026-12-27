@@ -1,0 +1,626 @@
+<div class="ad-create-container cb-page-container">
+  <!-- Global Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isSubmitting">
+    <div class="spinner-container">
+      <mat-spinner diameter="50" color="primary"></mat-spinner>
+      <p>Opretter annonce...</p>
+    </div>
+  </div>
+
+    <div class="full-width-banner">
+        <img src="banner.png" alt="Full width banner"/>
+      </div>
+      
+      <div class="ad-create-header">
+        <h1 class="cb-text-gradient">Opret din perfekte cykelannonce</h1>
+        <p>Vælg mellem vores premium, hurtigt salg eller standard annoncer og få din cykel solgt på ingen tid!</p>
+      </div>
+
+      <mat-stepper orientation="vertical" [linear]="true" #stepper>
+        <mat-step [stepControl]="adTypeFormGroup">
+          <form [formGroup]="adTypeFormGroup">
+            <ng-template matStepLabel>Valg af annoncetype</ng-template>
+              
+              <div class="loading-container center-content" *ngIf="isLoadingConfigs" style="display: flex; flex-direction: column; align-items: center; padding: 2rem;">
+                <mat-spinner diameter="40"></mat-spinner>
+                <p style="margin-top: 1rem;">Henter priser...</p>
+              </div>
+
+              <div class="ad-options-container" *ngIf="!isLoadingConfigs">
+                <!-- Quick Sale Ad -->
+                <mat-card *ngIf="quickSaleAdConfig" [ngClass]="{'active': selectedAdType?.key == 'quickSale'}" class="ad-option-card quick-sale-card" (click)="selectAdType('quickSale')">
+                  <div class="quick-fire-badge" *ngIf="quickSaleAdConfig.hasHighlight">
+                    <mat-icon>local_fire_department</mat-icon>
+                    <span>HOT</span>
+                  </div>
+                  <div class="price-banner" [class.gratis-label]="campaignActive">{{ displayAdTypePrice(quickSaleOnSale ? quickSaleAdConfig.salePrice : quickSaleAdConfig.price) }}</div>
+                  <div *ngIf="quickSaleOnSale && !campaignActive" class="sale-banner">På Tilbud - Spar DKK {{ (quickSaleAdConfig.price - quickSaleAdConfig.salePrice) | number:'1.0-0' }}</div>
+                  <mat-card-header>
+                    <mat-card-title>{{quickSaleAdConfig.label}}</mat-card-title>
+                    <mat-card-subtitle>Sælg hurtigt med rabat</mat-card-subtitle>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p>{{quickSaleAdConfig.description}}</p>
+                    <ul class="features-list">
+                      <li><mat-icon>photo</mat-icon> Maks {{quickSaleAdConfig.maxImages}} billeder</li>
+                      <li><mat-icon>schedule</mat-icon> Synlig i {{quickSaleAdConfig.durationDays}} dage</li>
+                      <li *ngIf="quickSaleAdConfig.isFeatured"><mat-icon>star</mat-icon> Fremhævet på forsiden</li>
+                      <li *ngIf="quickSaleAdConfig.hasHighlight"><mat-icon>local_fire_department</mat-icon> Farvet badge</li>
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              
+                <!-- Premium Ad -->
+                <mat-card *ngIf="premiumAdConfig" [ngClass]="{'active': selectedAdType?.key == 'premium'}" class="ad-option-card premium-card" (click)="selectAdType('premium')">
+                  <div class="price-banner" [class.gratis-label]="campaignActive">{{ displayAdTypePrice(premiumOnSale ? premiumAdConfig.salePrice : premiumAdConfig.price) }}</div>
+                  <div *ngIf="premiumOnSale && !campaignActive" class="sale-banner">På Tilbud - Spar DKK {{ (premiumAdConfig.price - premiumAdConfig.salePrice) | number:'1.0-0' }}</div>
+                  <mat-card-header>
+                    <mat-card-title>{{premiumAdConfig.label}}</mat-card-title>
+                    <mat-card-subtitle>Få maksimal synlighed</mat-card-subtitle>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p>{{premiumAdConfig.description}}</p>
+                    <ul class="features-list">
+                      <li><mat-icon>photo</mat-icon> Maks {{premiumAdConfig.maxImages}} billeder</li>
+                      <li><mat-icon>schedule</mat-icon> Synlig i {{premiumAdConfig.durationDays}} dage</li>
+                      <li *ngIf="premiumAdConfig.isFeatured"><mat-icon>star</mat-icon> Fremhævet på forsiden</li>
+                      <li *ngIf="premiumAdConfig.hasHighlight"><mat-icon>local_fire_department</mat-icon> Farvet badge</li>
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              
+                <!-- Standard Ad -->
+                <mat-card *ngIf="standardAdConfig" [ngClass]="{'active': selectedAdType?.key == 'standard'}" class="ad-option-card standard-card" (click)="selectAdType('standard')">
+                  <div class="price-banner" [class.gratis-label]="campaignActive">{{ displayAdTypePrice(standardOnSale ? standardAdConfig.salePrice : standardAdConfig.price) }}</div>
+                  <div *ngIf="standardOnSale && !campaignActive" class="sale-banner">På Tilbud - Spar DKK {{ (standardAdConfig.price - standardAdConfig.salePrice) | number:'1.0-0' }}</div>
+                  <mat-card-header>
+                    <mat-card-title>{{standardAdConfig.label}}</mat-card-title>
+                    <mat-card-subtitle>Enkel og effektiv synlighed</mat-card-subtitle>
+                  </mat-card-header>
+                  <mat-card-content>
+                    <p>{{standardAdConfig.description}}</p>
+                    <ul class="features-list">
+                      <li><mat-icon>photo</mat-icon> Maks {{standardAdConfig.maxImages}} billeder</li>
+                      <li><mat-icon>schedule</mat-icon> Synlig i {{standardAdConfig.durationDays}} dage</li>
+                    </ul>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+            <div *ngIf="!isLoadingConfigs">
+              <div class="ad-type-selected" *ngIf="(adTypeFormGroup.controls['adTypeCtrl'].value?.length ?? 0) > 1">
+                <mat-icon>check_circle</mat-icon>
+                <b>{{selectedAdType?.label}}</b>
+                <input hidden matInput formControlName="adTypeCtrl" required>
+              </div>
+              <br>
+              <div class="button-container">
+                <button mat-button matStepperNext mat-raised-button [disabled]="
+                  (adTypeFormGroup.controls['adTypeCtrl'].value?.length ?? 0) < 1">Næste</button>
+              </div>
+            </div>
+          </form>
+        </mat-step>
+
+        <mat-step [stepControl]="bikeFormGroup">
+          <ng-template matStepLabel>Cykeloplysninger</ng-template>
+            <form [formGroup]="bikeFormGroup" class="ad-form-grid">
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Mærke</mat-label>
+                      <input matInput formControlName="brand" placeholder="Angiv mærke" list="brandList" autocomplete="off">
+                      <mat-hint>Begynd at skrive eller vælg fra listen &mdash; du kan altid taste selv</mat-hint>
+                      <mat-error *ngIf="bikeFormGroup.controls['brand'].hasError('required')">
+                        Mærke er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['brand'].hasError('pattern')">
+                        Mærke må kun indeholde bogstaver, tal, mellemrum, bindestreg, apostrof og punktum
+                      </mat-error>
+                    </mat-form-field>
+<datalist id="brandList">
+                      <option *ngFor="let b of brandSuggestions" [value]="b"></option>
+                    </datalist>
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Model</mat-label>
+                      <input matInput formControlName="model" placeholder="Angiv model">
+                      <mat-error *ngIf="bikeFormGroup.controls['model'].hasError('required')">
+                        Model er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['model'].hasError('pattern')">
+                        Model må kun indeholde bogstaver, tal, mellemrum og almindelige tegn (- . / + ())
+                      </mat-error>
+                    </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>År</mat-label>
+                      <input matInput formControlName="year" type="number" placeholder="År">
+                      <mat-error *ngIf="bikeFormGroup.controls['year'].hasError('required')">
+                        Årstal er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['year'].hasError('min') || bikeFormGroup.controls['year'].hasError('max')">
+                        Årstal skal være mellem {{ bikeYearMin }} og {{ bikeYearMax }}
+                      </mat-error>
+                    </mat-form-field>
+
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Type</mat-label>
+                      <mat-select formControlName="type">
+                        <mat-option *ngFor="let option of bikeTypeOptions" [value]="option.value">
+                          {{ option.label }}
+                        </mat-option>
+                      </mat-select>
+                      <mat-error *ngIf="bikeFormGroup.controls['type'].hasError('required')">
+                        Vælg en cykeltype
+                      </mat-error>
+                    </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Størrelse (cm)</mat-label>
+                      <input matInput formControlName="size" placeholder="Stelstørrelse, f.eks. 56 eller L">
+                      <mat-error *ngIf="bikeFormGroup.controls['size'].hasError('required')">
+                        Størrelse er påkrævet
+                      </mat-error>
+                    </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Stelmateriale</mat-label>
+                      <mat-select formControlName="frameMaterial">
+                        <mat-option *ngFor="let option of bikeFrameMaterialOptions" [value]="option.value">
+                          {{option.label}}
+                        </mat-option>
+                      </mat-select>
+                      <mat-error *ngIf="bikeFormGroup.controls['frameMaterial'].hasError('required')">
+                        Stelmateriale er påkrævet
+                      </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="third-width condition-field">
+                      <mat-label>Stand på cyklen</mat-label>
+                      <mat-select formControlName="condition">
+                        <mat-option *ngFor="let option of bikeConditionOptions" [value]="option.value">
+                          <div [class]="'condition-style condition-' + option.value">{{ option.label }}</div>
+                        </mat-option>
+                      </mat-select>
+                      <mat-error *ngIf="bikeFormGroup.controls['condition'].hasError('required')">
+                        Vælg cyklens stand
+                      </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Farve</mat-label>
+                      <mat-select formControlName="color">
+                        <mat-option value="">Ikke angivet (valgfrit)</mat-option>
+                        <mat-option *ngFor="let opt of bikeColorOptions" [value]="opt.value">
+                          <div style="display: flex; align-items: center; gap: 8px;">
+                            <span [style]="'display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; background: ' + opt.hex"></span>
+                            {{ opt.label }}
+                          </div>
+                        </mat-option>
+                      </mat-select>
+                      <mat-icon matPrefix>palette</mat-icon>
+                    </mat-form-field>
+
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>By (hvor står cyklen)</mat-label>
+                      <input matInput formControlName="city" placeholder="Angiv by">
+                      <mat-error *ngIf="bikeFormGroup.controls['city'].hasError('required')">
+                        By er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['city'].hasError('pattern')">
+                        By må kun indeholde bogstaver og mellemrum
+                      </mat-error>
+                    </mat-form-field>
+<mat-form-field appearance="outline" class="third-width">
+                      <mat-label>Pris (kr.)</mat-label>
+                      <input matInput formControlName="price" type="number" placeholder="Pris i kroner">
+                      <mat-error *ngIf="bikeFormGroup.controls['price'].hasError('required')">
+                        Pris er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['price'].hasError('min')">
+                        Prisen skal være mindst 1 kr.
+                      </mat-error>
+                    </mat-form-field>
+
+<!-- Premium felter -->
+                    <div *ngIf="selectedAdType?.key === 'premium'" class="premium-specs-container">
+                      <h4 class="cb-text-gradient">Ekstra specifikationer (Premium)</h4>
+                      <div class="specs-grid">
+                        <mat-form-field appearance="outline">
+                          <mat-label>Vægt (kg)</mat-label>
+                          <input matInput formControlName="weight" placeholder="F.eks. 7,5 (valgfrit)" (input)="replaceComma($event, bikeFormGroup, 'weight')">
+                          <mat-icon matPrefix>scale</mat-icon>
+                          <mat-hint>(Valgfrit)</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Hjulstørrelse (valgfrit)</mat-label>
+                          <input matInput formControlName="wheelSize" placeholder="F.eks. 28 tommer, 700c">
+                        </mat-form-field>
+                        
+                        <mat-form-field appearance="outline">
+                          <mat-label>Geargruppe (valgfrit)</mat-label>
+                          <input matInput formControlName="gearGroup" placeholder="F.eks. Shimano Ultegra R8100, SRAM Red eTap" list="gearList" autocomplete="off">
+                        </mat-form-field>
+                        <datalist id="gearList">
+                          <option *ngFor="let g of gearSuggestions" [value]="g"></option>
+                        </datalist>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Antal gear (valgfrit)</mat-label>
+                          <input matInput type="number" formControlName="gearCount" placeholder="Antal gear">
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Bremsesystem (valgfrit)</mat-label>
+                          <mat-select formControlName="brakeSystem">
+                            <mat-option value="">Ikke angivet</mat-option>
+                            <mat-option *ngFor="let opt of brakeSystemOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+                          </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Bremsegruppe (valgfrit)</mat-label>
+                           
+                          <input matInput formControlName="brakeGroup" placeholder="F.eks. Shimano Dura-Ace, SRAM Force" list="brakeList" autocomplete="off">
+                        </mat-form-field>
+                        <datalist id="brakeList">
+                          <option *ngFor="let b of brakeSuggestions" [value]="b"></option>
+                        </datalist>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Kassette bagpå</mat-label>
+                          <input matInput formControlName="cassette" placeholder="F.eks. 11-32T, 10-52T">
+                          <mat-icon matPrefix>settings_overscan</mat-icon>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                          <mat-label>Kranksæt foran</mat-label>
+                          <input matInput formControlName="crankset" placeholder="F.eks. 50/34T eller 32T">
+                          <mat-icon matPrefix>settings_input_component</mat-icon>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                      <div class="advanced-specs-standalone">
+                        <h4>
+                          <mat-icon>settings_suggest</mat-icon>
+                          Specifikationer for cykelkendere (Valgfrit)
+                        </h4>
+
+                        <div class="ad-form-grid">
+                          <div class="checkbox-box half-width">
+                            <mat-icon>verified_user</mat-icon>
+                            <mat-checkbox formControlName="hasFrameNumber" color="primary">Stelnummer oplyst</mat-checkbox>
+                          </div>
+
+                          <div class="checkbox-box half-width">
+                            <mat-icon>receipt</mat-icon>
+                            <mat-checkbox formControlName="hasReceipt" color="primary">Kvittering på cykel haves</mat-checkbox>
+                          </div>
+                        </div>
+                      </div>
+<mat-form-field appearance="outline" class="full-width">
+                      <mat-label>Beskrivelse</mat-label>
+                      <textarea matInput formControlName="description" rows="5" placeholder="Beskriv cyklen (min. 20 tegn, maks. {{bikeDescriptionMaxLength}} tegn)" [maxlength]="bikeDescriptionMaxLength"></textarea>
+                      <mat-hint align="end">{{ bikeFormGroup.controls['description'].value?.length || 0 }} / {{ bikeDescriptionMaxLength }}</mat-hint>
+                      <mat-error *ngIf="bikeFormGroup.controls['description'].hasError('required')">
+                        Beskrivelse er påkrævet
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['description'].hasError('minlength')">
+                        Beskrivelsen skal være mindst {{ bikeDescriptionMinLength }} tegn
+                      </mat-error>
+                      <mat-error *ngIf="bikeFormGroup.controls['description'].hasError('maxlength')">
+                        Beskrivelsen må maks være {{ bikeDescriptionMaxLength }} tegn
+                      </mat-error>
+                    </mat-form-field>
+<div class="button-container">
+                <button mat-button matStepperPrevious>Tilbage</button>
+                <button mat-button matStepperNext mat-raised-button color="primary" (click)="bikeFormGroup.markAllAsTouched()">Næste</button>
+              </div>
+            </form>
+        </mat-step>
+        
+        <mat-step [stepControl]="imageFormGroup">
+          <ng-template matStepLabel>Upload billeder</ng-template>
+          
+          <form [formGroup]="imageFormGroup" class="upload-form">
+            <div class="upload-description">
+              <p>
+                Upload venligst billeder, der tydeligt viser cyklen, dens stand og komponenter. 
+                <br>
+                <b>
+                  Valgt annoncetype: {{ selectedAdType?.label }}. Du kan maksimalt uploade {{ getMaxImagesForSelectedAdType() }} billeder.
+                </b>
+              </p>
+            </div>
+        
+            <div class="upload-container">
+              <button type="button" mat-raised-button color="accent" (click)="takePicture()" class="camera-btn" [disabled]="isProcessingImages">
+                <mat-icon>add_photo_alternate</mat-icon>
+                Vælg eller tag billede
+              </button>
+              <input #fileInput type="file" accept="image/*" multiple hidden (change)="onFilesChanged()">
+
+              <div *ngIf="isProcessingImages" class="loading-indicator">
+                <mat-spinner diameter="30"></mat-spinner>
+                <span>Validerer og behandler billeder...</span>
+              </div>
+            </div>
+        
+            <div class="image-preview" *ngIf="previewImages.length > 0">
+              <div *ngFor="let img of previewImages; let i = index" class="image-item">
+                <img class="upload-preview-image" [src]="img" alt="Preview af uploadet billede">
+                <button type="button" (click)="removeImage(i)" class="remove-btn">Fjern</button>
+              </div>
+            </div>
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Tilbage</button>
+                <button mat-button matStepperNext mat-raised-button color="primary" [disabled]="!(selectedFiles.length > 0 && selectedFiles.length <= getMaxImagesForSelectedAdType())">Næste</button>
+            </div>
+          </form>
+        </mat-step>
+        
+
+        <mat-step [stepControl]="userFormGroup">
+          <ng-template matStepLabel>Kundeoplysninger</ng-template>
+          
+          <!-- If the user is logged in, show their information -->
+          <div *ngIf="loggedInUser; else loginOrRegister">
+            <h3 class="cb-text-gradient">Din brugerinformation</h3>
+            <p>Du er logget ind som <strong>{{loggedInUser.firstName}} {{loggedInUser.lastName}}</strong>. Dine kundeoplysninger bruges til annoncen.</p>
+            
+            <form [formGroup]="userFormGroup">
+              <div class="form-container">
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Fornavn</mat-label>
+                  <input matInput formControlName="firstName" [value]="loggedInUser.firstName">
+                  <mat-error *ngIf="userFormGroup.controls['firstName'].hasError('required')">
+                    Fornavn er påkrævet
+                  </mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Efternavn</mat-label>
+                  <input matInput formControlName="lastName" [value]="loggedInUser.lastName">
+                  <mat-error *ngIf="userFormGroup.controls['lastName'].hasError('required')">
+                    Efternavn er påkrævet
+                  </mat-error>
+                </mat-form-field>
+        
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Email</mat-label>
+                  <input matInput formControlName="email" [value]="loggedInUser.email">
+                  <mat-error *ngIf="userFormGroup.controls['email'].hasError('minlength')">
+                    Email er ikke udfyldt korrekt
+                  </mat-error>
+                  <mat-error *ngIf="userFormGroup.controls['email'].hasError('email')">
+                      Email er ikke udfyldt korrekt
+                  </mat-error>
+                  <mat-error *ngIf="userFormGroup.controls['email'].hasError('alreadyRegistered')">
+                    Denne email er allerede i brug
+                  </mat-error>
+                </mat-form-field>
+        
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Telefon</mat-label>
+                  <input matInput formControlName="phoneNumber" [value]="loggedInUser.phoneNumber">
+                </mat-form-field>
+        
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>By</mat-label>
+                  <input matInput formControlName="city" [value]="loggedInUser.city">
+                </mat-form-field>
+        
+                <div class="button-container">
+                  <button mat-button matStepperPrevious>Tilbage</button>
+                  <button mat-button matStepperNext mat-raised-button color="primary" (click)="updateUser()">Gem opdateringer og fortsæt</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        
+          <!-- If not logged in, show login/register tabs -->
+          <ng-template #loginOrRegister>
+            <h3 class="cb-text-gradient">Kundeoplysninger</h3>
+            <p>For at oprette en annonce skal du være registreret. Log ind eller opret en ny bruger nedenfor.</p>
+            
+            <mat-tab-group>
+              <mat-tab label="Login">
+                <div class="tab-content">
+                  <app-user-login></app-user-login>
+                  <p class="tab-hint">Efter login opdateres siden automatisk med dine oplysninger.</p>
+                </div>
+              </mat-tab>
+              <mat-tab label="Opret bruger">
+                <div class="tab-content">
+                  <app-user-create></app-user-create>
+                  <p class="tab-hint">Efter registrering logges du automatisk ind og kan fortsætte.</p>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </ng-template>
+        </mat-step>
+
+        <mat-step [stepControl]="paymentFormGroup">
+          <ng-template matStepLabel>Betaling</ng-template>
+
+          <form [formGroup]="paymentFormGroup" class="payment-form">
+            <ng-container *ngIf="campaignActive; else normalPaymentStep">
+              <h3 class="cb-text-gradient">Gratis — kampagne aktiv!</h3>
+              <p>Din valgte annoncetype: <strong>{{ selectedAdType?.label }}</strong></p>
+              <p>Beløb: <strong class="gratis-label">GRATIS</strong> <span class="campaign-note">(kampagne — alt er gratis)</span></p>
+            </ng-container>
+
+            <ng-template #normalPaymentStep>
+              <h3 class="cb-text-gradient">Vælg betalingsmetode</h3>
+              <p>Din valgte annoncetype: <strong>{{ selectedAdType?.label }}</strong></p>
+              <p>Beløb: <strong>{{ getSelectedAdTypePrice() | number:'1.0-0' }} kr.</strong></p>
+
+              <mat-radio-group formControlName="paymentMethod" class="payment-methods">
+                <mat-card class="payment-option" [class.active]="paymentFormGroup.value.paymentMethod === 'card'">
+                  <mat-radio-button value="card">Kort</mat-radio-button>
+                </mat-card>
+                <mat-card class="payment-option" [class.active]="paymentFormGroup.value.paymentMethod === 'mobilepay'">
+                  <mat-radio-button value="mobilepay">MobilePay</mat-radio-button>
+                </mat-card>
+              </mat-radio-group>
+            </ng-template>
+
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Tilbage</button>
+              <button mat-button matStepperNext mat-raised-button color="primary" (click)="paymentFormGroup.markAllAsTouched()">Næste</button>
+            </div>
+          </form>
+        </mat-step>
+        
+        <mat-step>
+          <ng-template matStepLabel>Gennemse og opret</ng-template>
+          
+          <div class="preview-container">
+            <h2 class="cb-text-gradient">Gennemse din annonce</h2>
+            <p class="preview-subtitle">Tjek venligst at alle oplysninger er korrekte før du opretter annoncen.</p>
+            
+            <mat-card class="preview-card">
+              <mat-card-content>
+                <!-- Annoncetype Section -->
+                <h3 class="section-title cb-section-title">
+                  <mat-icon>label</mat-icon>
+                  Annoncetype
+                </h3>
+                <div class="preview-item">
+                  <strong>Type:</strong> {{ selectedAdType?.label }}
+                </div>
+
+                <!-- Cykeloplysninger Section -->
+                <h3 class="section-title cb-section-title">
+                  <mat-icon>directions_bike</mat-icon>
+                  Cykeloplysninger
+                </h3>
+                <div class="preview-grid">
+                  <div class="preview-item">
+                    <strong>Mærke:</strong> {{ bikeFormGroup.value.brand }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Model:</strong> {{ bikeFormGroup.value.model }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Type:</strong> {{ getBikeTypeLabel(bikeFormGroup.value.type) }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Størrelse:</strong> {{ bikeFormGroup.value.size }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>År:</strong> {{ bikeFormGroup.value.year }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Stand:</strong> {{ getBikeConditionLabel(bikeFormGroup.value.condition) }}
+                  </div>
+                  
+                  <!-- Premium felter i preview -->
+                  <div class="preview-item">
+                    <strong>Stelmateriale:</strong> {{ bikeFormGroup.value.frameMaterial }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.wheelSize">
+                    <strong>Hjulstørrelse:</strong> {{ bikeFormGroup.value.wheelSize }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.gearCount">
+                    <strong>Antal gear:</strong> {{ bikeFormGroup.value.gearCount }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.gearGroup">
+                    <strong>Geargruppe:</strong> {{ bikeFormGroup.value.gearGroup }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.brakeSystem">
+                    <strong>Bremsesystem:</strong> {{ bikeFormGroup.value.brakeSystem }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.brakeGroup">
+                    <strong>Bremsegruppe:</strong> {{ bikeFormGroup.value.brakeGroup }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.cassette">
+                    <strong>Kassette:</strong> {{ bikeFormGroup.value.cassette }}
+                  </div>
+                  <div class="preview-item" *ngIf="selectedAdType?.key === 'premium' && bikeFormGroup.value.crankset">
+                    <strong>Kranksæt:</strong> {{ bikeFormGroup.value.crankset }}
+                  </div>
+
+                  <!-- Tekniske specifikationer for cykelkendere -->
+                  <div class="preview-item" *ngIf="bikeFormGroup.value.hasFrameNumber">
+                    <strong>Stelnummer oplyst:</strong> Ja
+                  </div>
+                  <div class="preview-item" *ngIf="bikeFormGroup.value.hasReceipt">
+                    <strong>Kvittering haves:</strong> Ja
+                  </div>
+                  <div class="preview-item" *ngIf="bikeFormGroup.value.weight">
+                    <strong>Vægt:</strong> {{ bikeFormGroup.value.weight }} kg
+                  </div>
+                  <div class="preview-item" *ngIf="bikeFormGroup.value.color">
+                    <strong>Farve:</strong> {{ getColorLabel(bikeFormGroup.value.color) }}
+                  </div>
+
+                  <div class="preview-item">
+                    <strong>Pris:</strong> {{ bikeFormGroup.value.price | number:'1.0-0' }} kr.
+                  </div>
+                  <div class="preview-item">
+                    <strong>By:</strong> <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + bikeFormGroup.value.city + ',+Danmark'" target="_blank" rel="noopener noreferrer">{{ bikeFormGroup.value.city }}</a>
+                  </div>
+                </div>
+                <div class="preview-item full-width">
+                  <strong>Beskrivelse:</strong>
+                  <p>{{ bikeFormGroup.value.description }}</p>
+                </div>
+
+                <!-- Billeder Section -->
+                <h3 class="section-title cb-section-title" *ngIf="previewImages.length > 0">
+                  <mat-icon>photo_library</mat-icon>
+                  Billeder ({{ previewImages.length }})
+                </h3>
+                <div class="preview-images" *ngIf="previewImages.length > 0">
+                  <img class="review-preview-image" *ngFor="let img of previewImages" [src]="img" alt="Billede i annonce-forhåndsvisning">
+                </div>
+
+                <!-- Kontaktoplysninger Section -->
+                <h3 class="section-title cb-section-title">
+                  <mat-icon>contact_mail</mat-icon>
+                  Kontaktoplysninger
+                </h3>
+                <div class="preview-grid">
+                  <div class="preview-item">
+                    <strong>Navn:</strong> {{ userFormGroup.value.firstName }} {{ userFormGroup.value.lastName }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Email:</strong> {{ userFormGroup.value.email }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Telefon:</strong> {{ userFormGroup.value.phoneNumber || 'Ikke angivet' }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>By:</strong> <a class="city-map-link" [href]="'https://www.google.com/maps/search/?api=1&query=' + userFormGroup.value.city + ',+Danmark'" target="_blank" rel="noopener noreferrer">{{ userFormGroup.value.city }}</a>
+                  </div>
+                </div>
+
+                <h3 class="section-title cb-section-title">
+                  <mat-icon>payments</mat-icon>
+                  Betaling
+                </h3>
+                <div class="preview-grid">
+                  <div class="preview-item">
+                    <strong>Metode:</strong> {{ campaignActive ? 'Kampagne (gratis)' : (paymentFormGroup.value.paymentMethod === 'mobilepay' ? 'MobilePay' : 'Kort') }}
+                  </div>
+                  <div class="preview-item">
+                    <strong>Beløb:</strong> <span [class.gratis-label]="campaignActive">{{ campaignActive ? 'GRATIS' : (getSelectedAdTypePrice() | number:'1.0-0') + ' kr.' }}</span>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <div class="button-container submit-container">
+              <button mat-button matStepperPrevious [disabled]="isSubmitting">Tilbage</button>
+              <button mat-raised-button color="white" class="submit-btn" (click)="submitAd()" [disabled]="isSubmitting">
+                <ng-container *ngIf="isSubmitting; else submitBtnContent">
+                  <span class="inline-spinner-dot"></span>
+                  <span>Opretter...</span>
+                </ng-container>
+                <ng-template #submitBtnContent>
+                  <mat-icon>check_circle</mat-icon>
+                  Opret annonce
+                </ng-template>
+              </button>
+            </div>
+          </div>
+        </mat-step>
+      </mat-stepper>
+</div>

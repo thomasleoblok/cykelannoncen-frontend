@@ -1,0 +1,16 @@
+.payment-result-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem;
+
+  .payment-result-card {
+    margin-top: 2rem;
+  }
+
+  mat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem 1rem;
+  }
+}

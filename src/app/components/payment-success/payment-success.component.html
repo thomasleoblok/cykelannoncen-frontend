@@ -1,0 +1,61 @@
+﻿<div class="payment-result-page">
+  <mat-card class="payment-result-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="success-avatar" style="color: #4caf50; font-size: 40px; height: 40px; width: 40px; display: flex; align-items: center; justify-content: center;">check_circle</mat-icon>
+      <mat-card-title class="cb-text-gradient" style="font-size: 24px; margin-top: 5px;">Betaling Gennemført!</mat-card-title>
+      <mat-card-subtitle>Din annonce er nu oprettet / ændret med succes og betalingen er registreret.</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 2rem;">
+      <div *ngIf="receipt" class="receipt-container">
+        <mat-list>
+          <div mat-subheader>Din Kvittering</div>
+          <mat-list-item>
+            <mat-icon matListItemIcon>pedal_bike</mat-icon>
+            <div matListItemTitle>Cykel</div>
+            <div matListItemLine>{{ receipt.bikeBrand }} {{ receipt.bikeModel }}</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>payments</mat-icon>
+            <div matListItemTitle>Beløb</div>
+            <div matListItemLine style="font-weight: 500; font-size: 1.1em;">{{ receipt.amountPaid }} {{ receipt.currency }}</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>calendar_today</mat-icon>
+            <div matListItemTitle>Dato</div>
+            <div matListItemLine>{{ receipt.paymentDate | date:'dd.MM.yyyy HH:mm' }}</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>credit_card</mat-icon>
+            <div matListItemTitle>Betalingsmetode</div>
+            <div matListItemLine style="text-transform: capitalize;">{{ receipt.paymentMethod }}</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>receipt_long</mat-icon>
+            <div matListItemTitle>Transaktions-id</div>
+            <div matListItemLine style="font-family: monospace; font-size: 0.9em;">{{ receipt.idempotencyKey }}</div>
+          </mat-list-item>
+        </mat-list>
+        
+        <div *ngIf="emailSent" style="margin-top: 1.5rem; padding: 1rem; background-color: #f1f8e9; border-radius: 8px; display: flex; align-items: center; color: #33691e;">
+          <mat-icon style="margin-right: 0.5rem;">mark_email_read</mat-icon>
+          <span>Kvitteringen er også sendt til din e-mail.</span>
+        </div>
+      </div>
+      
+      <div *ngIf="!receipt" style="display: flex; flex-direction: column; align-items: center; padding: 3rem 0;">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p style="margin-top: 1rem; color: #666;">Henter kvitteringsdetaljer...</p>
+      </div>
+    </mat-card-content>
+    <mat-card-actions style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+      <button mat-stroked-button (click)="goToHome()">
+        <mat-icon>home</mat-icon>
+        Til Forsiden
+      </button>
+      <button mat-flat-button color="primary" (click)="goToMyAds()">
+        <mat-icon>list_alt</mat-icon>
+        Se Mine Annoncer
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

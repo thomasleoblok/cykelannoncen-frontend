@@ -1,0 +1,45 @@
+﻿.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 5vh;
+  padding-bottom: 5vh;
+  min-height: 80vh;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-header {
+  padding: 32px 32px 16px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+::ng-deep .auth-tabs .mat-mdc-tab-header {
+  margin-bottom: 8px;
+}
+
+.tab-content {
+  padding: 16px 32px 32px;
+}
+
+.center-text {
+  text-align: center;
+}

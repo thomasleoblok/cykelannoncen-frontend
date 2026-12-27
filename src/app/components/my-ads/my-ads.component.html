@@ -1,0 +1,93 @@
+<div class="my-ads-page cb-page-container">
+  <h1 class="cb-text-gradient">Mine annoncer</h1>
+
+  <div class="toolbar">
+    <mat-button-toggle-group [value]="filter" (change)="setFilter($any($event).value)">
+      <mat-button-toggle value="all">Alle</mat-button-toggle>
+      <mat-button-toggle value="active">Aktive</mat-button-toggle>
+      <mat-button-toggle value="expiring">Udløber snart</mat-button-toggle>
+      <mat-button-toggle value="expired">Udløbne</mat-button-toggle>
+      <mat-button-toggle value="sold">Solgte</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="batch-actions" *ngIf="filteredAds.length > 0">
+    <mat-checkbox [disabled]="isBatchProcessing" (change)="toggleSelectAll($any($event).checked)">Vælg alle</mat-checkbox>
+    <button mat-stroked-button color="primary" [disabled]="!hasSelection() || isBatchProcessing" (click)="batchBoost()">Boost valgte</button>
+    <button mat-stroked-button color="accent" [disabled]="!hasSelection() || isBatchProcessing" (click)="batchRenew()">Forny valgte</button>
+    <button mat-raised-button color="primary" [disabled]="!hasSelection() || !hasUpgradeableSelection() || isBatchProcessing" (click)="batchUpgrade()">Opgrader valgte</button>
+    <button mat-stroked-button color="accent" [disabled]="!hasSelection() || isBatchProcessing" (click)="batchSetAsSold()">Sæt valgte som solgt</button>
+    <button mat-stroked-button color="warn" [disabled]="!hasSelection() || isBatchProcessing" (click)="batchDelete()">Slet valgte</button>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+
+  <div class="ads-grid" *ngIf="!loading && filteredAds.length > 0">
+    <mat-card
+      *ngFor="let ad of filteredAds"
+      class="ad-item"
+      role="button"
+      tabindex="0"
+      (click)="openAdDetails(ad.slug || ad.adId)"
+      (keydown.enter)="openAdDetails(ad.slug || ad.adId)"
+      (keydown.space)="openAdDetails(ad.slug || ad.adId); $event.preventDefault()"
+    >
+      <mat-card-header>
+        <mat-checkbox [checked]="isSelected(ad.adId)" (click)="$event.stopPropagation()" (change)="toggleAdSelection(ad.adId, $any($event).checked)"></mat-checkbox>
+        <mat-card-title>{{ad.bike.brand}} {{ad.bike.model}}</mat-card-title>
+        <mat-card-subtitle>{{ad.price | number:'1.0-0'}} kr · {{ad.adType}}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="expiry">{{ expiryLabel(ad) }}</p>
+
+        <div class="ad-actions" (click)="$event.stopPropagation()">
+          <button
+            mat-stroked-button
+            color="accent"
+            [disabled]="processingAdId === ad.adId || ad.status === AdStatus.Sold"
+            (click)="setAdAsSold(ad)">
+            Sæt som solgt
+          </button>
+          <button
+            mat-stroked-button
+            color="warn"
+            [disabled]="processingAdId === ad.adId"
+            (click)="deleteAd(ad)">
+            Slet annonce
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="cb-empty-state" *ngIf="!loading && filteredAds.length === 0">
+    <mat-icon>directions_bike</mat-icon>
+    <h2 class="cb-text-gradient">Ingen annoncer fundet</h2>
+    <p *ngIf="filter === 'all'">Du har endnu ikke oprettet nogen annoncer.</p>
+    <p *ngIf="filter !== 'all'">Der er ingen annoncer i den valgte kategori.</p>
+    <button mat-raised-button color="primary" routerLink="/ad/create" *ngIf="filter === 'all'">
+      Opret annonce
+    </button>
+    <button mat-button color="primary" (click)="setFilter('all')" *ngIf="filter !== 'all'">
+      Se alle dine annoncer
+    </button>
+  </div>
+
+  <mat-card class="history-card">
+    <mat-card-header>
+      <mat-card-title class="cb-text-gradient">Checkout / betalingshistorik</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="history-empty" *ngIf="paymentHistory.length === 0">Ingen betalinger endnu</div>
+      <div class="history-list" *ngIf="paymentHistory.length > 0">
+        <div class="history-item" *ngFor="let item of paymentHistory | slice:0:15">
+          <span class="status" [class.ok]="item.status === 'Completed'" [class.fail]="item.status === 'Failed'">{{ item.status }}</span>
+          <span>{{ item.adTitle }} · {{ item.purpose }} · {{ item.amount | number:'1.0-0' }} kr · {{ item.paymentMethod }}</span>
+          <span class="time">{{ item.createdAt | date:'dd/MM HH:mm' }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

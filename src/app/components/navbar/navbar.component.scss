@@ -1,0 +1,295 @@
+.navbar {
+  background-color: #1976d2;
+  color: white;
+  padding: 0 clamp(10px, 2.2vw, 20px);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+::ng-deep .navbar .mat-toolbar-row {
+  min-height: 72px;
+  padding: 0;
+}
+
+.navbar-title {
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.nav-icon {
+  cursor: pointer;
+  padding: 0 10px;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+// Custom rød badge for ulæste beskeder
+.chat-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  
+  .nav-icon {
+    padding: 0;
+  }
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  &:hover .nav-icon {
+    transform: scale(1.08);
+  }
+}
+
+.custom-badge {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  background-color: #ff0000 !important; // Kraftig rød med !important
+  color: white !important;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  border: 2px solid white; // Hvid border så den står mere frem
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  animation: badgePulse 2s infinite;
+  z-index: 1000;
+}
+
+.custom-badge-small {
+  position: absolute;
+  top: 5px;
+  right: -5px;
+  background-color: #ff0000 !important;
+  color: white !important;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  border: 2px solid #1976d2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.create-ad {
+  background-color: #4caf50;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.create-ad:hover {
+  background-color: #388e3c;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  color: white;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  .nav-icon {
+    padding: 0;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-text {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    
+    .nav-icon {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.icon-action {
+  color: white;
+  margin-left: 2px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+
+  mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  &:hover mat-icon {
+    transform: scale(1.08);
+  }
+}
+
+.menu-button {
+  color: white;
+  display: none; /* Hidden by default */
+}
+
+.sidenav-container {
+  display: none;
+}
+
+mat-sidenav {
+  width: min(280px, 85vw);
+  background-color: #1976d2;
+}
+
+mat-sidenav-content {
+  display: none;
+}
+
+mat-nav-list a {
+  color: white;
+  font-weight: bold;
+}
+
+::ng-deep mat-sidenav .mdc-list-item__primary-text {
+  color: #fff !important;
+}
+
+a {
+  color: white;
+  font-weight: bold;
+}
+
+@media (max-width: 1200px) {
+  .nav-link {
+    padding: 8px 10px;
+
+    .nav-text {
+      font-size: 13px;
+    }
+  }
+
+  .create-ad {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-link {
+    padding: 8px;
+
+    .nav-text {
+      display: none;
+    }
+  }
+
+  .create-ad {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 960px) {
+  .menu-button {
+    display: block; /* Show burger menu button on small screens */
+  }
+
+  .big-screen {
+    display: none !important; /* Hide items on small screens */
+  }
+
+  ::ng-deep .navbar .mat-toolbar-row {
+    min-height: 64px;
+  }
+
+  .nav-icon {
+    padding: 0 8px;
+  }
+
+  .sidenav-container {
+    display: block;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: calc(100dvh - 64px);
+    z-index: 1001;
+    visibility: hidden;
+  }
+
+  .sidenav-container.menu-open {
+    visibility: visible;
+  }
+
+  mat-sidenav {
+    height: 100%;
+  }
+
+  .custom-badge-small {
+    position: static;
+    margin-left: auto;
+    border-color: #ffffff;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 8px;
+  }
+
+  ::ng-deep .navbar .mat-toolbar-row {
+    min-height: 60px;
+  }
+
+  .sidenav-container {
+    top: 60px;
+    height: calc(100dvh - 60px);
+  }
+}

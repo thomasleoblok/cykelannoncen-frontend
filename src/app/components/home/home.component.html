@@ -1,0 +1,185 @@
+﻿<!-- Hero Section -->
+<div class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Find din drømmecykel</h1>
+    <p class="hero-subtitle">Danmarks nye markedsplads for brugte cykler</p>
+    
+    <mat-card class="search-card">
+      <mat-card-content>
+        <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+          <div class="search-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Mærke</mat-label>
+              <input matInput formControlName="brand" placeholder="F.eks. Trek" list="homeBrandList" autocomplete="off">
+              <mat-icon matPrefix>directions_bike</mat-icon>
+            </mat-form-field>
+            <datalist id="homeBrandList">
+              <option *ngFor="let b of brandSuggestions" [value]="b"></option>
+            </datalist>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Model</mat-label>
+              <input matInput formControlName="model" placeholder="F.eks. Domane">
+              <mat-icon matPrefix>search</mat-icon>
+            </mat-form-field>
+      
+            <mat-form-field appearance="outline">
+              <mat-label>Type</mat-label>
+              <mat-select formControlName="type">
+                <mat-option *ngFor="let option of bikeTypeOptions" [value]="option.value">
+                  {{ option.label }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>category</mat-icon>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit" class="search-button">
+              <mat-icon>search</mat-icon>
+              Søg
+            </button>
+          </div>
+
+                              <details class="advanced-search">
+            <summary>Avanceret søgning</summary>
+            
+            <div class="advanced-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Min. pris</mat-label>
+                <input type="number" matInput formControlName="minPrice" placeholder="0">
+                <span matTextPrefix>kr.&nbsp;</span>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Max pris</mat-label>
+                <input type="number" matInput formControlName="maxPrice" placeholder="100000">
+                <span matTextPrefix>kr.&nbsp;</span>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Stand</mat-label>
+                <mat-select formControlName="condition" multiple>
+                  <mat-option [value]="1">Meget slidt</mat-option>
+                  <mat-option [value]="2">Velbrugt</mat-option>
+                  <mat-option [value]="3">God stand</mat-option>
+                  <mat-option [value]="4">Næsten ubrugt</mat-option>
+                  <mat-option [value]="5">Fabriksny</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            
+            <div class="premium-filters-label">
+                <mat-icon class="premium-icon">star</mat-icon> Premium Oplysninger
+            </div>
+            
+            <div class="advanced-grid premium-grid">
+
+              <mat-form-field appearance="outline" class="premium-field">
+                <mat-label>Antal gear</mat-label>
+                <input type="number" matInput formControlName="gearCount" placeholder="F.eks. 21">
+                <mat-icon matPrefix>settings_applications</mat-icon>
+              </mat-form-field>
+              
+              <mat-form-field appearance="outline" class="premium-field">
+                <mat-label>Gearsystem</mat-label>
+                <input matInput formControlName="gearGroup" placeholder="F.eks. Shimano Ultegra" list="homeGearGroupList" autocomplete="off">
+                <mat-icon matPrefix>settings</mat-icon>
+                <datalist id="homeGearGroupList">
+                  <option *ngFor="let option of gearSuggestions" [value]="option"></option>
+                </datalist>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="premium-field">
+                <mat-label>Bremsesystem</mat-label>
+                <mat-select formControlName="brakeSystem">
+                  <mat-option value="">Alle</mat-option>
+                  <mat-option *ngFor="let opt of brakeSystemOptions" [value]="opt.value">{{opt.label}}</mat-option>
+                </mat-select>
+                <mat-icon matPrefix>speed</mat-icon>
+              </mat-form-field>
+              
+              <mat-form-field appearance="outline" class="premium-field">
+                <mat-label>Bremsegruppe</mat-label>
+                <input matInput formControlName="brakeGroup" placeholder="F.eks. Shimano XT" list="homeBrakeGroupList" autocomplete="off">
+                <mat-icon matPrefix>build</mat-icon>
+                <datalist id="homeBrakeGroupList">
+                  <option *ngFor="let option of brakeSuggestions" [value]="option"></option>
+                </datalist>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="premium-field">
+                <mat-label>Hjulstørrelse</mat-label>
+                <input matInput formControlName="wheelSize" placeholder="F.eks. 28">
+                <mat-icon matPrefix>panorama_fish_eye</mat-icon>
+              </mat-form-field>
+            </div>
+
+          </details>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<!-- Featured Ads Section -->
+<div class="container">
+  <div *ngIf="featuredAds.length > 0 || featuredLoading" class="section" id="featured-ads">
+    <div class="section-header">
+      <h2 class="section-title home-section-title">
+        <mat-icon>star</mat-icon>
+        Fremhævede Annoncer
+      </h2>
+      <a mat-button routerLink="/search" class="view-all-link">
+        Se alle
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    <div class="ads-grid" *ngIf="!featuredLoading; else featuredSkeleton">
+      <app-ad-mini-card *ngFor="let ad of featuredAds" [ad]="ad"></app-ad-mini-card>
+    </div>
+
+    <ng-template #featuredSkeleton>
+      <div class="ads-grid">
+        <app-card-skeleton *ngFor="let i of [1,2,3,4,5,6]"></app-card-skeleton>
+      </div>
+    </ng-template>
+  </div>
+  
+  <!-- Latest Ads Section -->
+  <div *ngIf="ads.length > 0 || loading" class="section" id="latest-ads">
+    <div class="section-header">
+      <h2 class="section-title home-section-title latest-section-title">
+        <mat-icon>schedule</mat-icon>
+        Seneste Annoncer
+      </h2>
+      <a mat-button routerLink="/search" class="view-all-link latest-view-all-link">
+        Se alle
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+
+    <div class="ads-grid" *ngIf="!loading; else latestSkeleton">
+      <app-ad-mini-card *ngFor="let ad of ads" [ad]="ad"></app-ad-mini-card>
+    </div>
+
+    <ng-template #latestSkeleton>
+      <div class="ads-grid">
+        <app-card-skeleton *ngFor="let i of [1,2,3,4,5,6,7,8,9]"></app-card-skeleton>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Empty state: no ads exist yet -->
+  <div *ngIf="!loading && !featuredLoading && ads.length === 0 && featuredAds.length === 0" class="empty-state">
+    <mat-icon class="empty-state-icon">directions_bike</mat-icon>
+    <h2>Endnu ingen annoncer</h2>
+    <p>Du kan sætte din cykel til salg på Cykelannoncen!</p>
+    <a mat-raised-button color="primary" class="empty-state-btn" routerLink="/ad-create">
+      <mat-icon>add_circle</mat-icon>
+      Opret annonce
+    </a>
+  </div>
+</div>
+  
+
+

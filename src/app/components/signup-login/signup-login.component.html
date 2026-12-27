@@ -1,0 +1,22 @@
+
+<div class="cb-page-container auth-wrapper">
+  <div class="auth-card cb-surface-elevated">
+    <div class="auth-header">
+      <h2 class="cb-text-gradient center-text title">Velkommen til Cykelannoncen</h2>
+      <p class="cb-text-muted-soft center-text subtitle">Log ind for at fortsætte eller opret en ny bruger for at få adgang til alle funktioner.</p>
+    </div>
+
+    <mat-tab-group animationDuration="0ms" class="auth-tabs" color="primary">
+      <mat-tab label="Login"> 
+        <div class="tab-content"> 
+          <app-user-login></app-user-login>
+        </div>
+      </mat-tab>
+      <mat-tab label="Opret bruger"> 
+        <div class="tab-content"> 
+          <app-user-create></app-user-create>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

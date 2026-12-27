@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Undgå indeksering af private sider og admin
+Disallow: /admin
+Disallow: /my-ads
+Disallow: /messages
+Disallow: /chat
+Disallow: /ad-checkout
+Disallow: /payment
+Disallow: /edit-ad
+Disallow: /login
+Disallow: /signup-login
+Disallow: /favorites
+
+# Sitemap placering
+Sitemap: https://cykelannoncen.dk/sitemap.xml
