@@ -1,28 +1,54 @@
-﻿# CykelannoncenFrontend
+﻿# Cykelannoncen – frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.3.
+Frontend til Cykelannoncen, en Angular-applikation til køb og salg af cykler.
 
-## Development server
+## Teknologier
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 21 og TypeScript
+- Angular Material
+- SCSS
+- Capacitor til mobilplatforme
 
-## Code scaffolding
+## Krav
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Node.js og npm
+- Cykelannoncen API'et, hvis du vil bruge funktioner, der henter eller gemmer data
 
-## Build
+## Kom i gang
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. Klon repository'et, og gå ind i projektmappen.
+2. Installer afhængigheder:
 
-## Running unit tests
+	```bash
+	npm ci
+	```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+3. Start udviklingsserveren:
 
-## Running end-to-end tests
+	```bash
+	npm start
+	```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+4. Åbn [http://localhost:4200](http://localhost:4200).
 
-## Further help
+Udviklingsmiljøet forventer API'et på `http://localhost:5020`. Angular CLI's proxy findes i `proxy.conf.json`. Start API'et separat, hvis du skal teste login, annoncer, chat eller andre API-funktioner.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Kommandoer
+
+| Kommando | Formål |
+| --- | --- |
+| `npm start` | Starter Angular-udviklingsserveren med live reload. |
+| `npm run build` | Bygger produktionsversionen i `dist/cykelannoncen-frontend/`. |
+| `npm test` | Kører unit tests med Karma. |
+| `npm run watch` | Genbygger udviklingsversionen, når filer ændres. |
+
+
+## Projektstruktur
+
+- `src/app/components/` – Angular-komponenter og brugerflade
+- `src/app/services/` – API- og applikationstjenester
+- `src/app/models/` – TypeScript-modeller
+- `src/environments/` – Konfiguration for udvikling og produktion
+- `public/` – Statiske filer, der kopieres med i bygget
+
 
